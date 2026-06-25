@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ocean — شركة الإنتاج الإعلامي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   OCEAN MEDIA — DESIGN SYSTEM v4
+   Deep Ocean · Premium · RTL · Arabic
+   Palette: Abyss #030D1A | Depth #071828 | Surface #0B2540
+   Accent: Bioluminescent #00E5CC | Foam #D4F1F4 | Gold #C9A84C
+============================================================ */
+:root {
+  --abyss:    #030D1A;
+  --depth:    #071828;
+  --surface:  #0B2540;
+  --mid:      #0F3055;
+  --card:     #0A1F38;
+
+  --teal:     #2563EB;
+  --teal-dim: rgba(37,99,235,0.14);
+  --teal-glow:rgba(37,99,235,0.07);
+  --foam:     #DBEAFE;
+  --gold:     #3B82F6;
+  --gold-dim: rgba(59,130,246,0.12);
+
+  --t1: #EEF8FF;
+  --t2: rgba(212,241,244,0.65);
+  --t3: rgba(212,241,244,0.35);
+  --t4: rgba(212,241,244,0.18);
+
+  --glass:   rgba(11,37,64,0.6);
+  --glass-b: rgba(37,99,235,0.12);
+  --glass-h: rgba(37,99,235,0.16);
+
+  --success: #2DD4BF;
+  --warning: #F59E0B;
+  --danger:  #EF4444;
+
+  --r1: 8px; --r2: 14px; --r3: 20px; --r4: 28px; --r5: 40px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --tr: all 0.28s var(--ease);
+
+  --sh1: 0 2px 16px rgba(0,0,0,0.4);
+  --sh2: 0 8px 40px rgba(0,0,0,0.5);
+  --sh3: 0 20px 80px rgba(0,0,0,0.6);
+  --glow-t: 0 0 30px rgba(37,99,235,0.22), 0 0 60px rgba(37,99,235,0.08);
+}
+
+/* Light mode */
+body.light-mode {
+  --abyss:   #EEF8FF;
+  --depth:   #E0F2F8;
+  --surface: #C8E6F0;
+  --mid:     #A8D4E0;
+  --card:    #D8EEF6;
+  --glass:   rgba(200,230,240,0.7);
+  --glass-b: rgba(0,180,160,0.15);
+  --glass-h: rgba(0,180,160,0.12);
+  --t1: #021830;
+  --t2: rgba(2,24,48,0.72);
+  --t3: rgba(2,24,48,0.42);
+  --t4: rgba(2,24,48,0.15);
+  --teal: #1D4ED8;
+  --teal-dim: rgba(29,78,216,0.10);
+  --foam: #021830;
+  --sh1: 0 2px 16px rgba(0,100,140,0.12);
+  --sh2: 0 8px 40px rgba(0,100,140,0.16);
+  --sh3: 0 20px 80px rgba(0,100,140,0.20);
+  --glow-t: 0 0 30px rgba(29,78,216,0.18);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--abyss);
+  color:var(--t1);
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background 0.35s var(--ease),color 0.35s var(--ease);
+}
+
+/* ── Ambient ocean background ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% -10%, rgba(37,99,235,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 5% 30%, rgba(29,78,216,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 70% at 95% 80%, rgba(30,64,175,0.09) 0%, transparent 55%);
+}
+
+/* ── Animated particles ── */
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,204,0.6) 0%,transparent 70%);
+  animation:float-up linear infinite;
+  opacity:0;
+}
+@keyframes float-up{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:0.6}
+  90%{opacity:0.2}
+  100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+
+/* ── Page system ── */
+.page{display:none;min-height:100vh;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ── Wrap ── */
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+.pt-nav{padding-top:62px}
+.pb-nav{padding-bottom:78px}
+
+/* ── Typography ── */
+.display-font{font-family:'Playfair Display',serif;font-style:italic}
+
+/* ── Navbar ── */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;
+  background:rgba(3,13,26,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,229,204,0.07);
+  transition:var(--tr);
+}
+body.light-mode .navbar{background:rgba(224,242,248,0.88)}
+
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--t1)}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),#0090A8);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;box-shadow:var(--glow-t);
+}
+.logo-text{font-size:16px;font-weight:900;letter-spacing:-0.3px;color:var(--t1)}
+.logo-wave{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:1px;opacity:0.8}
+
+.nav-actions{display:flex;align-items:center;gap:6px}
+
+/* ── Bottom Nav ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:rgba(3,13,26,0.92);
+  backdrop-filter:blur(24px);
+  border-top:1px solid rgba(0,229,204,0.08);
+  padding:6px 0 max(6px,env(safe-area-inset-bottom));
+}
+body.light-mode .bottom-nav{background:rgba(224,242,248,0.94)}
+
+.bnav-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;color:var(--t3);font-family:'Cairo',sans-serif;
+  font-size:10px;font-weight:600;cursor:pointer;padding:4px 0;
+  transition:var(--tr);
+}
+.bnav-item.active{color:var(--teal)}
+.bnav-item .ni{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.bnav-item .ni svg{width:22px;height:22px}
+
+/* ── Buttons ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:none;border-radius:var(--r2);font-family:'Cairo',sans-serif;
+  font-weight:700;cursor:pointer;transition:var(--tr);text-decoration:none;
+  font-size:14px;padding:10px 18px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--teal),#00B8A0);
+  color:#030D1A;font-weight:900;
+  box-shadow:0 4px 20px rgba(0,229,204,0.25);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(0,229,204,0.35)}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass-b);color:var(--t1)}
+.btn-ghost:hover{background:var(--glass-h);border-color:rgba(0,229,204,0.2)}
+.btn-outline{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+.btn-outline:hover{background:var(--teal-dim)}
+.btn-danger{background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.2);color:#F87171}
+.btn-sm{padding:6px 14px;font-size:12px;border-radius:var(--r1)}
+.btn-lg{padding:13px 24px;font-size:15px;border-radius:var(--r3)}
+.btn-full{width:100%}
+.btn-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--glass);border:1px solid var(--glass-b);
+  cursor:pointer;transition:var(--tr);font-size:16px;
+  color:var(--t2);
+}
+.btn-icon:hover{background:var(--glass-h);border-color:var(--glass-h);color:var(--teal)}
+
+/* ── Cards ── */
+.glass-card{
+  background:var(--glass);
+  border:1px solid var(--glass-b);
+  border-radius:var(--r3);
+  padding:1.2rem;
+  backdrop-filter:blur(16px);
+  transition:var(--tr);
+}
+.glass-card.card-glow{box-shadow:var(--glow-t)}
+.glass-card:hover{border-color:rgba(0,229,204,0.14)}
+
+/* ── Ocean divider ── */
+.wave-divider{
+  width:100%;overflow:hidden;
+  height:32px;margin:1.5rem 0;
+  opacity:0.18;
+}
+.wave-divider svg{width:100%;height:100%}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,204,0.15),transparent);margin:1.5rem 0}
+
+/* ── Section ── */
+.section{padding:1.5rem 0}
+.section-title{font-size:18px;font-weight:900;margin-bottom:4px;color:var(--t1)}
+.section-sub{font-size:13px;color:var(--t2);margin-bottom:1.4rem}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--teal);text-transform:uppercase;margin-bottom:6px;opacity:0.8}
+
+/* ── Form ── */
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:700;color:var(--t2);margin-bottom:6px;letter-spacing:0.3px}
+.form-control{
+  width:100%;padding:11px 14px;border-radius:var(--r2);
+  background:rgba(7,24,40,0.8);border:1px solid rgba(0,229,204,0.1);
+  color:var(--t1);font-family:'Cairo',sans-serif;font-size:14px;
+  transition:var(--tr);outline:none;
+}
+body.light-mode .form-control{background:rgba(200,230,240,0.6);border-color:rgba(0,139,122,0.15)}
+.form-control:focus{border-color:rgba(0,229,204,0.4);box-shadow:0 0 0 3px rgba(0,229,204,0.06)}
+.form-control::placeholder{color:var(--t4)}
+select.form-control option{background:var(--depth);color:var(--t1)}
+
+/* ── Tabs ── */
+.tabs{display:flex;gap:4px;background:rgba(7,24,40,0.5);border-radius:var(--r2);padding:4px;margin-bottom:1.2rem}
+body.light-mode .tabs{background:rgba(168,212,224,0.4)}
+.tab-btn{
+  flex:1;padding:8px;border-radius:var(--r1);border:none;
+  background:none;color:var(--t3);font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;cursor:pointer;transition:var(--tr);
+}
+.tab-btn.active{background:var(--teal);color:#fff;box-shadow:0 2px 12px rgba(37,99,235,0.35)}
+
+/* ── Badges ── */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;
+}
+.b-teal{background:rgba(37,99,235,0.12);color:#60A5FA;border:1px solid rgba(37,99,235,0.2)}
+.b-blue{background:rgba(14,100,200,0.12);color:#60A5FA;border:1px solid rgba(14,100,200,0.2)}
+.b-green{background:rgba(45,212,191,0.12);color:#2DD4BF;border:1px solid rgba(45,212,191,0.2)}
+.b-amber{background:rgba(245,158,11,0.12);color:#FCD34D;border:1px solid rgba(245,158,11,0.2)}
+.b-red{background:rgba(239,68,68,0.12);color:#FCA5A5;border:1px solid rgba(239,68,68,0.2)}
+.b-gold{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(201,168,76,0.2)}
+
+/* ── WA Float ── */
+.wa-float{
+  position:fixed;left:16px;bottom:82px;z-index:99;
+  width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  box-shadow:0 4px 20px rgba(37,211,102,0.35);
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--tr);
+}
+.wa-float:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,0.45)}
+
+/* ── Alert ── */
+.alert{padding:10px 14px;border-radius:var(--r2);font-size:13px;font-weight:600;margin-bottom:12px}
+.alert-error{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#FCA5A5}
+.alert-success{background:rgba(0,229,204,0.08);border:1px solid rgba(0,229,204,0.2);color:var(--teal)}
+.alert-info{background:rgba(14,100,200,0.08);border:1px solid rgba(14,100,200,0.2);color:#60A5FA}
+
+/* ── Notif dot ── */
+.notif-dot{
+  position:absolute;top:5px;left:6px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--teal);display:none;
+  box-shadow:0 0 6px var(--teal);
+}
+
+/* ── Modals ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(3,13,26,0.75);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s var(--ease);
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--depth);
+  border:1px solid rgba(0,229,204,0.1);
+  border-bottom:none;
+  border-radius:var(--r4) var(--r4) 0 0;
+  padding:1.4rem 1.4rem max(1.4rem,env(safe-area-inset-bottom));
+  width:100%;max-width:480px;
+  max-height:88vh;overflow-y:auto;
+  transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.34,1.2,0.64,1);
+}
+body.light-mode .modal{background:var(--depth)}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-handle{width:40px;height:4px;border-radius:2px;background:var(--t4);margin:0 auto 1.2rem;cursor:grab}
+.modal-close{
+  position:absolute;top:1rem;left:1rem;
+  width:32px;height:32px;border-radius:50%;
+  background:var(--glass);border:1px solid var(--glass-b);
+  color:var(--t2);font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:var(--tr);
+}
+.modal-close:hover{background:var(--glass-h);color:var(--t1)}
+
+/* ── Empty state ── */
+.empty{text-align:center;padding:3rem 1rem;color:var(--t3)}
+.empty-icon{font-size:40px;margin-bottom:12px;opacity:0.4}
+.empty-text{font-size:14px}
+
+/* ── Utilities ── */
+.flex{display:flex}.items-c{align-items:center}.jc-sb{justify-content:space-between}
+.jc-c{justify-content:center}.gap-1{gap:8px}.gap-2{gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mb-1{margin-bottom:8px}.mb-2{margin-bottom:14px}.mb-3{margin-bottom:20px}
+.mt-1{margin-top:8px}.mt-2{margin-top:14px}.mt-3{margin-top:20px}
+.text-center{text-align:center}.fw-7{font-weight:700}.fw-9{font-weight:900}
+.fs-11{font-size:11px}.fs-12{font-size:12px}.fs-13{font-size:13px}
+.fs-14{font-size:14px}.fs-15{font-size:15px}
+.tc-2{color:var(--t2)}.tc-3{color:var(--t3)}.tc-teal{color:var(--teal)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes fade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fade-in 0.4s var(--ease) both}
+
+/* =============================================================
+   LOGIN PAGE
+============================================================= */
+.login-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px 20px;position:relative;overflow:hidden;
+}
+/* Animated wave behind login */
+.login-wave{
+  position:absolute;bottom:0;left:0;right:0;height:35vh;
+  opacity:0.06;pointer-events:none;
+}
+.login-box{width:100%;max-width:400px;position:relative;z-index:2}
+
+.login-brand{text-align:center;margin-bottom:2rem}
+.login-icon{
+  width:72px;height:72px;border-radius:22px;
+  background:linear-gradient(145deg,var(--teal),#0090A8);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1rem;
+  box-shadow:0 8px 32px rgba(0,229,204,0.3),0 0 0 1px rgba(0,229,204,0.15);
+}
+.login-icon svg{width:36px;height:36px;fill:#030D1A}
+.login-title{
+  font-size:28px;font-weight:900;color:var(--t1);
+  letter-spacing:-0.5px;line-height:1.1;
+}
+.login-title span{color:var(--teal)}
+.login-sub{font-size:13px;color:var(--t2);margin-top:4px}
+
+/* =============================================================
+   HOME PAGE
+============================================================= */
+.hero{padding:2rem 0 1rem}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;color:#60A5FA;
+  background:var(--teal-dim);border:1px solid rgba(0,229,204,0.15);
+  padding:4px 12px;border-radius:100px;margin-bottom:1rem;letter-spacing:0.3px;
+}
+.hero-title{
+  font-size:28px;font-weight:900;line-height:1.25;
+  color:var(--t1);margin-bottom:0.75rem;letter-spacing:-0.5px;
+}
+.hero-title em{color:var(--teal);font-style:normal}
+.hero-sub{font-size:14px;color:var(--t2);margin-bottom:1.4rem;line-height:1.7}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.8rem}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.hstat{
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:var(--r2);padding:12px 10px;text-align:center;
+}
+.hstat-v{font-size:18px;font-weight:900;color:var(--teal);line-height:1}
+.hstat-l{font-size:10px;color:var(--t3);margin-top:4px;font-weight:600}
+
+/* Services grid */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.svc-card{
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:var(--r2);padding:1rem;cursor:pointer;transition:var(--tr);
+}
+.svc-card:hover{background:var(--glass-h);border-color:rgba(0,229,204,0.2);transform:translateY(-2px)}
+.svc-icon{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--teal-dim);border:1px solid rgba(0,229,204,0.12);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:10px;
+}
+.svc-icon svg{width:20px;height:20px;color:var(--teal);fill:var(--teal)}
+.svc-name{font-size:13px;font-weight:800;color:var(--t1);margin-bottom:2px}
+.svc-desc{font-size:11px;color:var(--t3)}
+
+/* Reviews */
+.rev-grid{display:flex;flex-direction:column;gap:10px}
+.rev-card{
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:var(--r2);padding:1rem;
+}
+.rev-stars{color:var(--gold);font-size:13px;margin-bottom:6px;letter-spacing:1px}
+.rev-text{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:10px}
+.reviewer{display:flex;align-items:center;gap:10px}
+.rev-av{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--teal),#0090A8);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:#030D1A;
+}
+.rev-name{font-size:13px;font-weight:700;color:var(--t1)}
+.rev-role{font-size:11px;color:var(--t3)}
+
+/* Offers */
+.offer-card{
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:var(--r2);padding:1rem;cursor:pointer;transition:var(--tr);
+}
+.offer-card:hover{background:var(--glass-h)}
+.offer-card.hot{border-color:rgba(239,68,68,0.2)}
+.offer-card.new-{border-color:rgba(0,229,204,0.2)}
+
+/* Pricing */
+.price-grid{display:grid;gap:12px}
+.price-card{
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:var(--r3);padding:1.4rem;transition:var(--tr);
+}
+.price-card.feat{
+  border-color:rgba(0,229,204,0.25);
+  background:linear-gradient(145deg,rgba(0,229,204,0.05),rgba(7,24,40,0.8));
+  box-shadow:var(--glow-t);
+}
+.p-amount{font-size:24px;font-weight:900;color:var(--teal);margin:6px 0 2px}
+.p-period{font-size:12px;color:var(--t3);margin-bottom:1rem}
+.p-features{list-style:none;display:flex;flex-direction:column;gap:7px}
+.p-features li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2)}
+.p-check{color:var(--teal);font-size:12px;flex-shrink:0}
+
+/* =============================================================
+   BOOKING PAGE
+============================================================= */
+.cal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1rem;
+}
+.cal-month{font-size:15px;font-weight:800;color:var(--t1)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dname{text-align:center;font-size:10px;font-weight:700;color:var(--t3);padding:4px 0}
+.cal-day{
+  text-align:center;padding:8px 0;border-radius:var(--r1);
+  font-size:13px;font-weight:600;cursor:pointer;transition:var(--tr);
+}
+.cal-day.dis{color:var(--t4);cursor:default}
+.cal-day.avail{color:var(--t1)}
+.cal-day.avail:hover{background:var(--teal-dim);color:var(--teal)}
+.cal-day.sel{background:var(--teal)!important;color:#030D1A!important;font-weight:900;border-radius:var(--r1)}
+.cal-day.today{color:var(--teal);font-weight:900}
+.cal-day.has-book::after{content:'·';position:absolute;bottom:1px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:16px}
+.cal-day.has-book{position:relative}
+
+.time-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tslot{
+  text-align:center;padding:10px 6px;border-radius:var(--r2);
+  font-size:12px;font-weight:700;cursor:pointer;transition:var(--tr);
+  border:1px solid transparent;
+}
+.tslot.avail{background:var(--glass);border-color:var(--glass-b);color:var(--t2)}
+.tslot.avail:hover{background:var(--teal-dim);border-color:rgba(0,229,204,0.2);color:var(--teal)}
+.tslot.sel{background:var(--teal);color:#030D1A;font-weight:900}
+.tslot.taken{background:rgba(239,68,68,0.05);border-color:rgba(239,68,68,0.1);color:var(--t4);cursor:default;text-decoration:line-through}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+.chip{
+  padding:7px 14px;border-radius:100px;
+  background:var(--glass);border:1px solid var(--glass-b);
+  color:var(--t2);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:var(--tr);
+}
+.chip:hover{background:var(--teal-dim);border-color:rgba(0,229,204,0.2);color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#030D1A}
+
+/* =============================================================
+   ORDERS PAGE
+============================================================= */
+.track-wrap{display:flex;gap:0;margin-top:10px;position:relative}
+.track-wrap::before{
+  content:'';position:absolute;top:14px;right:14px;left:14px;height:2px;
+  background:var(--glass-b);z-index:0;
+}
+.track-step{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  position:relative;z-index:1;
+}
+.step-dot{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--glass);border:2px solid var(--glass-b);
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+  transition:var(--tr);
+}
+.track-step.done .step-dot{background:var(--teal-dim);border-color:var(--teal)}
+.track-step.curr .step-dot{background:var(--gold-dim);border-color:var(--gold);animation:pulse 1.5s infinite}
+.track-step div{font-size:10px;color:var(--t3);margin-top:4px;text-align:center}
+
+/* =============================================================
+   PROFILE PAGE
+============================================================= */
+.profile-hero{
+  background:linear-gradient(135deg,rgba(0,229,204,0.08),rgba(7,24,40,0.5));
+  border:1px solid rgba(0,229,204,0.1);
+  border-radius:var(--r3);padding:2rem 1.4rem;
+  text-align:center;margin-bottom:12px;
+}
+.avatar-ring{
+  width:76px;height:76px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),#0090A8);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:900;color:#030D1A;
+  margin:0 auto 1rem;
+  box-shadow:0 0 0 4px rgba(0,229,204,0.15),0 0 0 8px rgba(0,229,204,0.05);
+}
+
+/* =============================================================
+   OCEAN ANIMATION — wave line
+============================================================= */
+.ocean-line{
+  width:100%;height:24px;overflow:hidden;opacity:0.15;
+  margin:8px 0;
+}
+.ocean-line svg{width:100%;height:100%}
+@keyframes wave-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wave-anim{animation:wave-move 6s linear infinite}
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div id="betaBanner" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:linear-gradient(90deg,rgba(37,99,235,0.95),rgba(30,64,175,0.95));backdrop-filter:blur(10px);padding:7px 16px;display:flex;align-items:center;justify-content:space-between;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,0.1)">
+  <div style="display:flex;align-items:center;gap:8px">
+    <span style="background:rgba(255,255,255,0.15);border-radius:100px;padding:2px 10px;font-size:11px;letter-spacing:0.5px">🚧 BETA</span>
+    <span>الموقع في مرحلة التجربة — قد يحدث بعض التحديثات والتغييرات</span>
+  </div>
+  <button onclick="document.getElementById('betaBanner').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-size:16px;line-height:1;padding:0 4px">✕</button>
+</div>
+<div class="particles" id="particles"></div>
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="mainNav" style="display:none">
+  <a class="logo" href="#" onclick="showPage('home');return false">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="#030D1A"><path d="M3.055 11H5a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2 2 2 0 0 1 2 2v2.945M8 3.935V5.5A2.5 2.5 0 0 0 10.5 8h.5a2 2 0 0 1 2 2 2 2 0 0 0 4 0 2 2 0 0 1 2-2h1.064M15 20.488V18a2 2 0 0 1 2-2h3.064M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">Ocean</div>
+    </div>
+  </a>
+  <div class="nav-actions">
+    <button class="btn-icon" onclick="showNotifications()" title="الإشعارات" style="position:relative">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5.85 3.5a.75.75 0 0 0-1.117-1 9.719 9.719 0 0 0-2.348 4.876.75.75 0 0 0 1.479.248A8.219 8.219 0 0 1 5.85 3.5ZM19.267 2.5a.75.75 0 1 0-1.118 1 8.22 8.22 0 0 1 1.987 4.124.75.75 0 0 0 1.48-.248A9.72 9.72 0 0 0 19.266 2.5ZM12 2.25A6.75 6.75 0 0 0 5.25 9v.75a8.217 8.217 0 0 1-2.119 5.52.75.75 0 0 0 .298 1.206c1.544.54 3.16.822 4.831.892a3.75 3.75 0 0 0 7.48 0 24.785 24.785 0 0 0 4.831-.892.75.75 0 0 0 .298-1.205 8.217 8.217 0 0 1-2.118-5.52V9A6.75 6.75 0 0 0 12 2.25ZM9.75 18c0-.034 0-.067.002-.1a25.05 25.05 0 0 0 4.496 0l.002.1a2.25 2.25 0 0 1-4.5 0Z"/></svg>
+      <span class="notif-dot" id="notifDot"></span>
+    </button>
+    <button class="btn-icon" onclick="toggleTheme()" title="تغيير الوضع" id="themeBtn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" id="themeIcon"><path d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 2.25 12c0 5.385 4.365 9.75 9.75 9.75 4.268 0 7.907-2.748 9.252-6.598a10.003 10.003 0 0 1-.5.35Z"/></svg>
+    </button>
+    <button class="btn btn-sm btn-ghost" onclick="showPage('profile')" style="font-size:11px;gap:5px;padding:5px 10px">
+      <span id="navAvatar" style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--teal),#0090A8);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#030D1A;flex-shrink:0"></span>
+      <span id="navName"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── Bottom Nav ── -->
+<nav class="bottom-nav" id="bottomNav" style="display:none">
+  <button class="bnav-item active" id="nav-home" onclick="showPage('home')">
+    <span class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/><path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/></svg></span>
+    الرئيسية
+  </button>
+  <button class="bnav-item" id="nav-booking" onclick="showPage('booking')">
+    <span class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z"/><path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg></span>
+    حجز
+  </button>
+  <button class="bnav-item" id="nav-orders" onclick="showPage('orders')">
+    <span class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.502 6h7.128A3.375 3.375 0 0 1 18 9.375v9.375a3 3 0 0 0 3-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 0 0-.673-.05A3 3 0 0 0 15 1.5h-1.5a3 3 0 0 0-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6ZM13.5 3A1.5 1.5 0 0 0 12 4.5h4.5A1.5 1.5 0 0 0 15 3h-1.5Z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V9.375ZM6 12a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V12Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75ZM6 15a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V15Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75ZM6 18a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V18Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/></svg></span>
+    طلباتي
+  </button>
+  <button class="bnav-item" id="nav-pricing" onclick="showPage('pricing')">
+    <span class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd"/></svg></span>
+    الأسعار
+  </button>
+  <button class="bnav-item" id="nav-profile" onclick="showPage('profile')">
+    <span class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd"/></svg></span>
+    حسابي
+  </button>
+</nav>
+
+<!-- ── WA Float ── -->
+<button class="wa-float" id="waFloat" style="display:none" onclick="openWhatsApp()" title="واتساب">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<!-- ================================================================
+     PAGE: LOGIN
+================================================================ -->
+<div class="page active" id="page-login">
+  <div class="login-wrap">
+    <!-- Animated wave background -->
+    <svg class="login-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="rgba(37,99,235,0.5)" d="M0,160L48,154.7C96,149,192,139,288,154.7C384,171,480,213,576,213.3C672,213,768,171,864,160C960,149,1056,171,1152,176C1248,181,1344,171,1392,165.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    </svg>
+
+    <div class="login-box fade-in">
+      <div class="login-brand">
+        <div class="login-icon">
+          <svg viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2 2 2 0 0 1 2 2v2.945M8 3.935V5.5A2.5 2.5 0 0 0 10.5 8h.5a2 2 0 0 1 2 2 2 2 0 0 0 4 0 2 2 0 0 1 2-2h1.064M15 20.488V18a2 2 0 0 1 2-2h3.064M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+        </div>
+        <div class="login-title">Ocean <em style="color:var(--teal)">Media</em></div>
+        <div class="login-sub">شركة الإنتاج الإعلامي المتكامل</div>
+
+        <!-- Ocean line decoration -->
+        <div class="ocean-line" style="margin:12px 0 0">
+          <svg viewBox="0 0 800 24" preserveAspectRatio="none">
+            <path class="wave-anim" d="M0,12 C50,4 100,20 150,12 C200,4 250,20 300,12 C350,4 400,20 450,12 C500,4 550,20 600,12 C650,4 700,20 750,12 C800,4 850,20 900,12 C950,4 1000,20 1050,12 C1100,4 1150,20 1200,12 C1250,4 1300,20 1350,12 C1400,4 1450,20 1500,12 C1550,4 1600,20 1600,12" stroke="var(--teal)" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="tabs" id="authTabs">
+          <button class="tab-btn active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+          <button class="tab-btn" onclick="switchAuthTab('register')">حساب جديد</button>
+        </div>
+
+        <!-- Login -->
+        <div id="loginTab">
+          <div id="loginAlert"></div>
+          <div class="form-group">
+            <label class="form-label">رقم الهاتف</label>
+            <input type="tel" class="form-control" id="loginPhone" placeholder="01XXXXXXXXX" dir="ltr">
+          </div>
+          <div class="form-group">
+            <label class="form-label">كلمة المرور</label>
+            <input type="password" class="form-control" id="loginPass" placeholder="••••••••">
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;cursor:pointer" onclick="document.getElementById('rememberMe').click()">
+            <div style="position:relative;width:42px;height:24px;flex-shrink:0">
+              <input type="checkbox" id="rememberMe" style="opacity:0;width:0;height:0;position:absolute">
+              <div id="rememberToggle" style="position:absolute;inset:0;border-radius:100px;background:var(--glass);border:1px solid var(--glass-b);transition:all 0.28s;cursor:pointer">
+                <div id="rememberDot" style="position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:var(--t3);transition:all 0.28s"></div>
+              </div>
+            </div>
+            <span style="font-size:13px;color:var(--t2);font-weight:600;user-select:none">تذكرني</span>
+          </div>
+          <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()">دخول</button>
+          <div class="text-center mt-2">
+            <button class="btn btn-ghost btn-sm" onclick="window.open('dashboard.html','_blank')" style="font-size:12px;color:var(--t3)">
+              لوحة التحكم (أدمن)
+            </button>
+          </div>
+        </div>
+
+        <!-- Register -->
+        <div id="registerTab" style="display:none">
+          <div id="registerAlert"></div>
+          <div class="form-group">
+            <label class="form-label">الاسم الكامل *</label>
+            <input type="text" class="form-control" id="regName" placeholder="اسمك الكامل">
+          </div>
+          <div class="g2">
+            <div class="form-group">
+              <label class="form-label">رقم الهاتف *</label>
+              <input type="tel" class="form-control" id="regPhone" placeholder="01XXXXXXXXX" dir="ltr">
+            </div>
+            <div class="form-group">
+              <label class="form-label">واتساب</label>
+              <input type="tel" class="form-control" id="regWa" placeholder="01XXXXXXXXX" dir="ltr">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">التخصص / المجال</label>
+            <select class="form-control" id="regSpecialty">
+              <option value="">اختر مجالك</option>
+              <option>تجارة إلكترونية</option><option>مطعم / كافيه</option>
+              <option>عيادة / صحة</option><option>عقارات</option>
+              <option>ملابس / فاشن</option><option>خدمات عامة</option><option>أخرى</option>
+            </select>
+          </div>
+          <div class="g2">
+            <div class="form-group">
+              <label class="form-label">المنطقة</label>
+              <select class="form-control" id="regArea">
+                <option value="">اختر</option>
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+                <option>المنصورة</option><option>طنطا</option><option>أسيوط</option><option>أخرى</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">كلمة المرور *</label>
+              <input type="password" class="form-control" id="regPass" placeholder="••••••••">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full btn-lg" onclick="doRegister()">إنشاء الحساب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: HOME
+================================================================ -->
+<div class="page" id="page-home">
+  <div class="pt-nav pb-nav">
+    <div class="wrap">
+      <div class="hero fade-in">
+        <div class="hero-eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3.055 11H5a2 2 0 0 1 2 2v1a2 2 0 0 0 2 2 2 2 0 0 1 2 2v2.945M8 3.935V5.5A2.5 2.5 0 0 0 10.5 8h.5a2 2 0 0 1 2 2 2 2 0 0 0 4 0 2 2 0 0 1 2-2h1.064M15 20.488V18a2 2 0 0 1 2-2h3.064M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          أهلاً، <span id="heroName">عميل</span>
+        </div>
+        <h1 class="hero-title">
+          نحوّل أفكارك<br>إلى محتوى <em>استثنائي</em>
+        </h1>
+        <p class="hero-sub">إنتاج إعلامي متكامل · تصميم · إعلانات ممولة · سوشيال ميديا</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary btn-lg" onclick="showPage('booking')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z"/><path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg>
+            احجز جلسة تصوير
+          </button>
+          <button class="btn btn-ghost btn-lg" onclick="openWhatsApp()">تواصل معنا</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-v">+500</div><div class="hstat-l">عميل راضٍ</div></div>
+          <div class="hstat"><div class="hstat-v">5 ★</div><div class="hstat-l">تقييم عملاءنا</div></div>
+          <div class="hstat"><div class="hstat-v">3 سنة</div><div class="hstat-l">خبرة في السوق</div></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- عروض -->
+      <div class="section" id="offersSection">
+        <div class="flex items-c jc-sb mb-2">
+          <div>
+            <div class="section-eyebrow">عروض اليوم</div>
+            <div class="section-title" style="margin-bottom:0">عروض محدودة</div>
+          </div>
+          <span class="badge b-red" style="animation:blink 1.5s infinite">جديد</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="offer-card hot flex items-c jc-sb" onclick="openSvcModal('video')">
+            <div class="flex items-c gap-1">
+              <div class="svc-icon" style="width:42px;height:42px;margin:0;flex-shrink:0">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 4.5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h8.25a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3H4.5ZM19.94 18.75l-2.69-2.69V7.94l2.69-2.69c.944-.945 2.56-.276 2.56 1.06v11.38c0 1.336-1.616 2.005-2.56 1.06Z"/></svg>
+              </div>
+              <div>
+                <div class="fw-7 fs-14">ريلز احترافي</div>
+                <div class="fs-12 tc-3">مونتاج + موسيقى + تصدير</div>
+              </div>
+            </div>
+            <div style="text-align:end">
+              <div style="font-size:17px;font-weight:900;color:var(--teal)">150 جنيه</div>
+              <div style="font-size:11px;color:var(--t3);text-decoration:line-through">200 جنيه</div>
+            </div>
+          </div>
+          <div class="offer-card new- flex items-c jc-sb" onclick="openSvcModal('design')">
+            <div class="flex items-c gap-1">
+              <div class="svc-icon" style="width:42px;height:42px;margin:0;flex-shrink:0">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M20.599 1.5c-.376 0-.743.111-1.055.32l-5.08 3.385a18.747 18.747 0 0 0-3.471 2.987 10.04 10.04 0 0 1 4.815 4.815 18.748 18.748 0 0 0 2.987-3.472l3.386-5.079A1.902 1.902 0 0 0 20.599 1.5Zm-8.3 14.025a18.076 18.076 0 0 0 1.306-1.907 8.541 8.541 0 0 0-4.125-4.125 18.075 18.075 0 0 0-1.906 1.307L7.5 12l1.5 1.5.878.163ZM15.75 17.25a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <div class="fw-7 fs-14">باقة بوستات سوشيال</div>
+                <div class="fs-12 tc-3">5 تصاميم احترافية</div>
+              </div>
+            </div>
+            <div style="text-align:end">
+              <div style="font-size:17px;font-weight:900;color:var(--teal)">350 جنيه</div>
+              <div style="font-size:11px;color:var(--t3);text-decoration:line-through">500 جنيه</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- خدمات -->
+      <div class="section">
+        <div class="section-eyebrow">ما نقدمه</div>
+        <div class="section-title">خدماتنا</div>
+        <p class="section-sub">اختر الخدمة اللي تحتاجها</p>
+        <div class="svc-grid">
+          <div class="svc-card" onclick="openSvcModal('video')">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 4.5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h8.25a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3H4.5ZM19.94 18.75l-2.69-2.69V7.94l2.69-2.69c.944-.945 2.56-.276 2.56 1.06v11.38c0 1.336-1.616 2.005-2.56 1.06Z"/></svg></span>
+            <div class="svc-name">مونتاج فيديو</div><div class="svc-desc">احترافي وسريع</div>
+          </div>
+          <div class="svc-card" onclick="openSvcModal('ads')">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.881 4.345A23.112 23.112 0 0 1 8.25 6H7.5a5.25 5.25 0 0 0-.88 10.427 21.593 21.593 0 0 0 1.378 3.94c.464 1.004 1.674 1.32 2.582.796l.657-.379c.88-.508 1.165-1.593.772-2.468a17.116 17.116 0 0 1-.628-1.607c1.918.258 3.76.75 5.5 1.446A21.727 21.727 0 0 0 18 11.25c0-2.414-.393-4.735-1.119-6.905ZM18.26 3.74a23.22 23.22 0 0 1 1.24 7.51 23.22 23.22 0 0 1-1.24 7.51c-.055.161-.111.322-.17.482a.75.75 0 1 0 1.409.516 24.555 24.555 0 0 0 1.415-6.43 2.992 2.992 0 0 0 .836-2.078c0-.806-.319-1.54-.836-2.078a24.65 24.65 0 0 0-1.415-6.43.75.75 0 1 0-1.409.516c.059.16.116.321.17.482Z"/></svg></span>
+            <div class="svc-name">إعلانات ممولة</div><div class="svc-desc">ميتا / جوجل</div>
+          </div>
+          <div class="svc-card" onclick="openSvcModal('design')">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M20.599 1.5c-.376 0-.743.111-1.055.32l-5.08 3.385a18.747 18.747 0 0 0-3.471 2.987 10.04 10.04 0 0 1 4.815 4.815 18.748 18.748 0 0 0 2.987-3.472l3.386-5.079A1.902 1.902 0 0 0 20.599 1.5Zm-8.3 14.025a18.076 18.076 0 0 0 1.306-1.907 8.541 8.541 0 0 0-4.125-4.125 18.075 18.075 0 0 0-1.906 1.307L7.5 12l1.5 1.5.878.163ZM15.75 17.25a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd"/></svg></span>
+            <div class="svc-name">تصميم جرافيك</div><div class="svc-desc">لوجو · هوية · سوشيال</div>
+          </div>
+          <div class="svc-card" onclick="openSvcModal('followers')">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z"/></svg></span>
+            <div class="svc-name">تزويد متابعين</div><div class="svc-desc">حقيقيين ومتفاعلين</div>
+          </div>
+          <div class="svc-card" onclick="showPage('booking')">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9a3.75 3.75 0 1 0 0 7.5A3.75 3.75 0 0 0 12 9Z"/><path fill-rule="evenodd" d="M9.344 3.071a49.52 49.52 0 0 1 5.312 0c.967.052 1.83.585 2.332 1.39l.821 1.317c.24.383.645.643 1.11.71.386.054.77.113 1.152.177 1.432.239 2.429 1.493 2.429 2.909V18a3 3 0 0 1-3 3h-15a3 3 0 0 1-3-3V9.574c0-1.416.997-2.67 2.429-2.909.382-.064.766-.123 1.151-.178a1.56 1.56 0 0 0 1.11-.71l.822-1.315a2.942 2.942 0 0 1 2.332-1.39ZM6.75 12.75a5.25 5.25 0 1 1 10.5 0 5.25 5.25 0 0 1-10.5 0Zm12-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg></span>
+            <div class="svc-name">جلسة تصوير</div><div class="svc-desc">احجز موعدك الآن</div>
+          </div>
+          <div class="svc-card" onclick="openSvcModal('social')">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z" clip-rule="evenodd"/></svg></span>
+            <div class="svc-name">إدارة السوشيال</div><div class="svc-desc">محتوى يومي منظم</div>
+          </div>
+          <div class="svc-card" onclick="openSvcModal('motion')">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z" clip-rule="evenodd"/></svg></span>
+            <div class="svc-name">موشن جرافيك</div><div class="svc-desc">إعلانات متحركة</div>
+          </div>
+          <div class="svc-card" onclick="openSvcModal('identity')">
+            <span class="svc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5.25 2.25a3 3 0 0 0-3 3v4.318a3 3 0 0 0 .879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 0 0 5.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 0 0-2.121-.879H5.25ZM6.375 7.5a1.125 1.125 0 1 0 0-2.25 1.125 1.125 0 0 0 0 2.25Z" clip-rule="evenodd"/></svg></span>
+            <div class="svc-name">هوية بصرية</div><div class="svc-desc">احترافية كاملة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Reviews preview -->
+      <div class="section">
+        <div class="flex items-c jc-sb mb-2">
+          <div>
+            <div class="section-eyebrow">ماذا قالوا</div>
+            <div class="section-title" style="margin-bottom:0">آراء عملاءنا</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="showPage('reviews')">الكل</button>
+        </div>
+        <div id="homeReviews"></div>
+      </div>
+
+      <!-- CTA strip -->
+      <div class="glass-card card-glow text-center" style="margin-bottom:1rem;background:linear-gradient(135deg,rgba(0,229,204,0.06),rgba(7,24,40,0.7))">
+        <div style="font-size:13px;color:var(--t3);margin-bottom:6px">مش لاقي اللي تدور عليه؟</div>
+        <div class="fw-7 fs-14 mb-2">تواصل معنا نعمل عرض بالمقاس</div>
+        <button class="btn btn-primary" onclick="openWhatsApp()">تواصل واتساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: BOOKING
+================================================================ -->
+<div class="page" id="page-booking">
+  <div class="pt-nav pb-nav">
+    <div class="wrap">
+      <div class="section-eyebrow mt-2">حجز موعد</div>
+      <div class="section-title">احجز جلسة تصوير</div>
+      <p class="section-sub">المواعيد المتاحة من ١٢ ظهراً حتى ٩ مساءً</p>
+
+      <div class="glass-card mb-3">
+        <div class="fs-14 fw-7 mb-2">مدة الجلسة المطلوبة</div>
+        <div class="chips" style="margin-bottom:0">
+          <button class="chip" onclick="selectDur(1)">ساعة</button>
+          <button class="chip" onclick="selectDur(2)">ساعتان</button>
+          <button class="chip" onclick="selectDur(3)">٣ ساعات</button>
+          <button class="chip" onclick="selectDur(4)">٤ ساعات</button>
+          <button class="chip" onclick="selectDur(5)">٥ ساعات+</button>
+        </div>
+        <div id="durText" class="mt-1 fs-12 tc-teal" style="display:none"></div>
+      </div>
+
+      <div class="glass-card mb-3">
+        <div class="cal-header">
+          <button class="btn-icon" onclick="changeMonth(-1)">›</button>
+          <div class="cal-month" id="calLabel"></div>
+          <button class="btn-icon" onclick="changeMonth(1)">‹</button>
+        </div>
+        <div class="cal-grid" id="calNames"></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="glass-card mb-3" id="timeSection" style="display:none">
+        <div class="fs-14 fw-7 mb-2">المواعيد المتاحة — <span id="dateLabel" class="tc-teal"></span></div>
+        <div class="time-slots" id="timeSlots"></div>
+      </div>
+
+      <div class="glass-card mb-3" id="bookForm" style="display:none">
+        <div class="fs-14 fw-7 mb-2">بيانات الحجز</div>
+        <div id="bookAlert"></div>
+        <div style="background:var(--teal-dim);border:1px solid rgba(0,229,204,0.1);border-radius:var(--r2);padding:1rem;margin-bottom:1rem">
+          <div class="fs-12 tc-3 mb-1">بياناتك (تلقائية)</div>
+          <div class="fw-7" id="fillName"></div>
+          <div class="fs-13 tc-2" id="fillPhone"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">تفاصيل الجلسة</label>
+          <textarea class="form-control" id="bookDetails" rows="3" placeholder="اكتب تفاصيل عن الجلسة أو نوع المحتوى..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="confirmBooking()">تأكيد الحجز</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: ORDERS
+================================================================ -->
+<div class="page" id="page-orders">
+  <div class="pt-nav pb-nav">
+    <div class="wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.5rem;margin-bottom:4px">
+        <div>
+          <div class="section-eyebrow">متابعة</div>
+          <div class="section-title" style="margin-bottom:0">طلباتي</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="manualSync()" id="syncBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0 1 12.548-3.364l1.903 1.903h-3.183a.75.75 0 1 0 0 1.5h4.992a.75.75 0 0 0 .75-.75V4.356a.75.75 0 0 0-1.5 0v3.18l-1.9-1.9A9 9 0 0 0 3.306 9.67a.75.75 0 1 0 1.45.388Zm15.408 3.352a.75.75 0 0 0-.919.53 7.5 7.5 0 0 1-12.548 3.364l-1.902-1.903h3.183a.75.75 0 0 0 0-1.5H2.984a.75.75 0 0 0-.75.75v4.992a.75.75 0 0 0 1.5 0v-3.18l1.9 1.9a9 9 0 0 0 15.059-4.035.75.75 0 0 0-.53-.918Z" clip-rule="evenodd"/></svg>
+          <span>تحديث</span>
+        </button>
+      </div>
+      <p class="section-sub">تابع حالة طلباتك ومواعيدك</p>
+      <div id="syncStatusBar" style="display:none;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;margin-bottom:12px;font-size:12px;font-weight:700;background:var(--teal-dim);border:1px solid rgba(0,229,204,0.15);color:var(--teal)">
+        <span id="syncStatusIcon">⚡</span>
+        <span id="syncStatusText">تم التحديث</span>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchOrdersTab('active')">النشطة</button>
+        <button class="tab-btn" onclick="switchOrdersTab('bookings')">الحجوزات</button>
+        <button class="tab-btn" onclick="switchOrdersTab('history')">السابقة</button>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: PRICING
+================================================================ -->
+<div class="page" id="page-pricing">
+  <div class="pt-nav pb-nav">
+    <div class="wrap">
+      <div class="section-eyebrow mt-2">الباقات</div>
+      <div class="section-title">الأسعار والباقات</div>
+      <p class="section-sub">أسعار تقريبية قابلة للتفاوض — اتصل بينا نتفاهم</p>
+      <div class="price-grid" id="priceGrid"></div>
+      <div class="glass-card card-glow mt-3 text-center">
+        <div style="font-size:26px;margin-bottom:0.5rem">🤝</div>
+        <div class="fw-7 mb-1 fs-15">عرض مخصص لك</div>
+        <p class="tc-2 fs-13 mb-2">لو الباقات مش مناسبة، تواصل معنا ونعمل معك عرض بالمقاس</p>
+        <button class="btn btn-primary" onclick="openWhatsApp()">تواصل واتساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: REVIEWS
+================================================================ -->
+<div class="page" id="page-reviews">
+  <div class="pt-nav pb-nav">
+    <div class="wrap">
+      <div class="section-eyebrow mt-2">ماذا قالوا</div>
+      <div class="section-title">آراء عملاءنا</div>
+      <p class="section-sub">تجارب حقيقية من عملاء Ocean</p>
+      <div class="rev-grid" id="revGrid"></div>
+      <div class="text-center mt-3">
+        <button class="btn btn-primary" onclick="openRevModal()">اكتب تقييمك</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE: PROFILE
+================================================================ -->
+<div class="page" id="page-profile">
+  <div class="pt-nav pb-nav">
+    <div class="wrap">
+      <div class="profile-hero mt-2">
+        <div class="avatar-ring" id="profAv"></div>
+        <div style="font-size:20px;font-weight:900;margin-bottom:4px" id="profName"></div>
+        <div class="tc-2 fs-13" id="profSpec"></div>
+        <div class="mt-2 flex jc-c gap-1">
+          <span class="badge b-teal" id="profArea"></span>
+        </div>
+      </div>
+      <div class="glass-card mb-2">
+        <div class="fw-7 mb-2 fs-14">بياناتي</div>
+        <ul style="list-style:none;font-size:13px;display:flex;flex-direction:column;gap:12px">
+          <li class="flex items-c gap-1" style="color:var(--t2)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--teal);flex-shrink:0"><path fill-rule="evenodd" d="M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z" clip-rule="evenodd"/></svg>
+            <span id="profPhone"></span>
+          </li>
+          <li class="flex items-c gap-1" style="color:var(--t2)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--teal);flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a8.905 8.905 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z"/></svg>
+            <span>واتساب: </span><span id="profWa" class="tc-2"></span>
+          </li>
+          <li class="flex items-c gap-1" style="color:var(--t2)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--teal);flex-shrink:0"><path fill-rule="evenodd" d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-2.003 3.5-4.697 3.5-8.327a8.25 8.25 0 0 0-16.5 0c0 3.63 1.556 6.324 3.5 8.327a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.144.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd"/></svg>
+            <span id="profAreaD" class="tc-2"></span>
+          </li>
+        </ul>
+      </div>
+      <div class="glass-card mb-2">
+        <div class="fw-7 mb-2 fs-14">الإعدادات</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-ghost" onclick="toggleTheme()" id="themeToggleBtn">تبديل الوضع</button>
+          <button class="btn btn-ghost" onclick="showPage('orders')">طلباتي</button>
+          <button class="btn btn-ghost" onclick="openWhatsApp()">تواصل واتساب</button>
+          <button class="btn btn-danger mt-1" onclick="doLogout()">تسجيل الخروج</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     MODALS
+================================================================ -->
+<div class="modal-overlay" id="svcModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('svcModal')">✕</button>
+    <div id="svcModalContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="bookSuccessModal">
+  <div class="modal" style="text-align:center">
+    <div class="modal-handle"></div>
+    <div style="font-size:52px;margin-bottom:0.75rem">🎉</div>
+    <div style="font-size:20px;font-weight:900;margin-bottom:0.5rem">تم تأكيد الحجز!</div>
+    <p class="tc-2 fs-13 mb-3" id="bookSuccessText"></p>
+    <button class="btn btn-primary btn-full mb-2" onclick="shareBookWA()">إرسال تأكيد واتساب</button>
+    <button class="btn btn-ghost btn-full" onclick="closeModal('bookSuccessModal');showPage('orders')">متابعة طلباتي</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="notifModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('notifModal')">✕</button>
+    <div class="fs-15 fw-7 mb-3">الإشعارات</div>
+    <div id="notifList"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="revModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('revModal')">✕</button>
+    <div class="fs-15 fw-7 mb-3">اكتب تقييمك</div>
+    <div class="form-group">
+      <label class="form-label">التقييم</label>
+      <div style="display:flex;gap:10px;font-size:28px;cursor:pointer" id="starRating">
+        <span onclick="setRating(1)">⭐</span><span onclick="setRating(2)">⭐</span>
+        <span onclick="setRating(3)">⭐</span><span onclick="setRating(4)">⭐</span>
+        <span onclick="setRating(5)">⭐</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">تعليقك</label>
+      <textarea class="form-control" id="revText" rows="3" placeholder="شاركنا تجربتك مع Ocean..."></textarea>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="submitReview()">إرسال التقييم</button>
+  </div>
+</div>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+/* ============================================================
+   CONFIG
+============================================================ */
+const CONFIG = {
+  SHEETS_URL: 'https://script.google.com/macros/s/AKfycbyzw9cwmf7WPTd0fbhLQohxq9Ppw8ozMGLNsnYHLlQRjoMbwWGB8Tpj0ib8HYJ9nnvh/exec',
+  WA_NUMBER: '201099999999',
+  USE_SHEETS: true,
+  COMPANY_NAME: 'Ocean',
+};
+
+/* ============================================================
+   STATE
+============================================================ */
+let currentUser = null;
+let selDur = null, selDate = null, selTime = null;
+let calMonth = new Date();
+let revRating = 5;
+let lastBooking = {};
+let darkMode = true;
+
+/* ============================================================
+   DATA
+============================================================ */
+function loadData() {
+  try {
+    const d = JSON.parse(localStorage.getItem('ocean_data') || '{}');
+    return {
+      users:    d.users    || [],
+      bookings: d.bookings || [],
+      orders:   d.orders   || [],
+      reviews:  d.reviews  || [],
+      notifs:   d.notifs   || [],
+    };
+  } catch { return {users:[],bookings:[],orders:[],reviews:[],notifs:[]}; }
+}
+function saveData() {
+  try {
+    localStorage.setItem('ocean_data', JSON.stringify({users:USERS,bookings:BOOKINGS,orders:ORDERS,reviews:REVIEWS,notifs:NOTIFS}));
+  } catch {}
+}
+
+let {users:USERS, bookings:BOOKINGS, orders:ORDERS, reviews:REVIEWS, notifs:NOTIFS} = loadData();
+let TEAM_STAFF = (() => { try { const t=localStorage.getItem('ocean_team'); return t?JSON.parse(t):[]; } catch{return [];} })();
+
+if (!REVIEWS.length) {
+  REVIEWS = [
+    {name:'محمد السيد',role:'صاحب مطعم',area:'المنصورة',rating:5,text:'خدمة ممتازة وسرعة في التنفيذ. المونتاج طلع احترافي جداً وعملاءنا بيعجبوا.',avatar:'م'},
+    {name:'نورا حسن',role:'مصممة أزياء',area:'القاهرة',rating:5,text:'الهوية البصرية اللي صمموها عبّرت تماماً عن برندي. فريق محترف ومبدع.',avatar:'ن'},
+    {name:'كريم عادل',role:'صاحب كافيه',area:'الجيزة',rating:5,text:'حجزت جلسة تصوير وكان ممتاز. الصور جابت تفاعل أكتر على الإنستجرام.',avatar:'ك'},
+    {name:'دينا وليد',role:'طبيبة أسنان',area:'الإسكندرية',rating:4,text:'الإعلانات الممولة جلبت مرضى جدد خلال أسبوعين. فريق محترف ومتابع.',avatar:'د'},
+  ];
+  saveData();
+}
+
+const SVCS = {
+  video:{name:'مونتاج فيديو',icon:'🎬',desc:'مونتاج احترافي للريلز والإعلانات ويوتيوب والمناسبات.',price:'تبدأ من 150 جنيه',fields:[
+    {label:'نوع الفيديو',type:'select',options:['ريلز / شورت','إعلان ممول','فيديو يوتيوب','مونتاج مناسبة']},
+    {label:'المدة التقريبية',type:'select',options:['أقل من دقيقة','1-3 دقائق','3-10 دقائق','+10 دقائق']},
+    {label:'ملاحظات',type:'textarea'},
+  ]},
+  ads:{name:'إعلانات ممولة',icon:'📣',desc:'إدارة كاملة على ميتا وجوجل.',price:'تبدأ من 300 جنيه/شهر',fields:[
+    {label:'المنصة',type:'select',options:['فيسبوك / إنستجرام','جوجل','كلاهما']},
+    {label:'الميزانية الشهرية',type:'text',placeholder:'بالجنيه'},
+    {label:'هدف الإعلان',type:'select',options:['زيادة المبيعات','توعية بالعلامة','عملاء جدد','توصيل للموقع']},
+  ]},
+  design:{name:'تصميم جرافيك',icon:'🎨',desc:'لوجو، هوية، بوستات، بنرات، مطبوعات.',price:'تبدأ من 80 جنيه',fields:[
+    {label:'نوع التصميم',type:'select',options:['لوجو','هوية بصرية','بوستات سوشيال','بنر','مطبوعات']},
+    {label:'وصف الفكرة',type:'textarea'},
+    {label:'ألوان مفضلة',type:'text',placeholder:'مثال: أزرق وأبيض'},
+  ]},
+  followers:{name:'تزويد متابعين',icon:'📈',desc:'متابعين حقيقيين على إنستجرام، فيسبوك، تيك توك.',price:'تبدأ من 50 جنيه',fields:[
+    {label:'المنصة',type:'select',options:['إنستجرام','فيسبوك','تيك توك','يوتيوب']},
+    {label:'العدد',type:'select',options:['1000','5000','10,000','أكثر']},
+    {label:'رابط الحساب',type:'text',placeholder:'https://instagram.com/...'},
+  ]},
+  social:{name:'إدارة السوشيال',icon:'📱',desc:'تخطيط، تصميم، نشر، تفاعل.',price:'تبدأ من 800 جنيه/شهر',fields:[
+    {label:'المنصات',type:'select',options:['إنستجرام فقط','فيسبوك + إنستجرام','كل المنصات']},
+    {label:'عدد البوستات شهرياً',type:'select',options:['8 بوستات','15 بوستة','30 بوستة']},
+  ]},
+  motion:{name:'موشن جرافيك',icon:'✨',desc:'إعلانات متحركة، انيميشن، انفوجرافيك.',price:'تبدأ من 300 جنيه',fields:[
+    {label:'نوع الموشن',type:'select',options:['إعلان قصير 15ث','فيديو انيميشن','انفوجرافيك','لوجو متحرك']},
+    {label:'وصف الفكرة',type:'textarea'},
+  ]},
+  identity:{name:'هوية بصرية كاملة',icon:'🏷️',desc:'لوجو + ألوان + خطوط + قوالب + دليل كامل.',price:'تبدأ من 800 جنيه',fields:[
+    {label:'مجال النشاط',type:'select',options:['مطعم / كافيه','عيادة','تجارة','خدمات','تعليم','أخرى']},
+    {label:'وصف الشركة',type:'textarea'},
+    {label:'مرجع مفضل',type:'text',placeholder:'وصف الأسلوب أو رابط'},
+  ]},
+};
+
+const DEFAULT_PRICING = [
+  {name:'المونتاج',icon:'🎬',feat:false,price:'من 150 جنيه',period:'/ قطعة',
+   features:['ريلز قصير','موسيقى تصويرية','ألوان وفلتر','تسليم 24-48 ساعة'],extras:'مونتاج كامل من 500 جنيه'},
+  {name:'السوشيال ميديا',icon:'📱',feat:true,price:'800 جنيه',period:'/ شهر',
+   features:['8 بوستات مصممة','نشر وجدولة','رد على التعليقات','تقرير شهري','دعم مستمر'],extras:'15 بوستة: 1400 جنيه'},
+  {name:'الهوية البصرية',icon:'🏷️',feat:false,price:'من 800 جنيه',period:'/ مشروع',
+   features:['لوجو احترافي','دليل الألوان','قوالب سوشيال','ملفات كاملة'],extras:'هوية شاملة من 1500 جنيه'},
+];
+let PRICING = (() => {
+  try {
+    const saved = localStorage.getItem('ocean_pricing');
+    if (saved) { const p = JSON.parse(saved); if (Array.isArray(p) && p.length) return p; }
+  } catch {}
+  return DEFAULT_PRICING;
+})();
+
+// مزامنة باسوردات العملاء من Sheets
+async function syncUsersPassFromSheets() {
+  if(!CONFIG.USE_SHEETS || !CONFIG.SHEETS_URL || CONFIG.SHEETS_URL.includes('YOUR_SCRIPT_ID')) return;
+  try {
+    const res  = await fetch(CONFIG.SHEETS_URL, { method:'POST', body: JSON.stringify({ action:'read', sheet:'clients' }) });
+    const json = await res.json();
+    if(json.ok && json.rows && json.rows.length) {
+      json.rows.forEach(r => {
+        // r[0]=id, r[2]=phone, r[7]=pass
+        const u = USERS.find(u=>u.id===r[0] || u.phone===r[2]);
+        if(u && r[7]) u.pass = r[7];
+      });
+      saveData();
+    }
+  } catch(e) {}
+}
+
+// جلب الأسعار من Sheets عند كل فتح
+async function loadPricingFromSheets() {
+  if(!CONFIG.USE_SHEETS || !CONFIG.SHEETS_URL || CONFIG.SHEETS_URL.includes('YOUR_SCRIPT_ID')) return;
+  try {
+    const res  = await fetch(CONFIG.SHEETS_URL, { method:'POST', body: JSON.stringify({ action:'getPricing' }) });
+    const json = await res.json();
+    if(json.ok && json.pricing && json.pricing.length) {
+      const newStr = JSON.stringify(json.pricing);
+      const oldStr = JSON.stringify(PRICING);
+      if(newStr !== oldStr) {
+        PRICING = json.pricing;
+        try { localStorage.setItem('ocean_pricing', newStr); } catch {}
+        renderPricing();
+      }
+    }
+  } catch(e) {}
+}
+
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DAYS   = ['أح','إث','ثل','أر','خم','جم','سب'];
+
+/* ============================================================ SHEETS ============================================================ */
+async function sheetsAPI(action,data={}) {
+  if(!CONFIG.USE_SHEETS || !CONFIG.SHEETS_URL || CONFIG.SHEETS_URL.includes('YOUR_SCRIPT_ID')) return null;
+  try {
+    const res = await fetch(CONFIG.SHEETS_URL,{method:'POST',body:JSON.stringify({action,...data})});
+    return await res.json();
+  } catch { return null; }
+}
+async function saveToSheets(sheet,row){ return sheetsAPI('append',{sheet,row}); }
+
+/* ============================================================ AUTH ============================================================ */
+function doLogin() {
+  const phone = qs('loginPhone').value.trim();
+  const pass  = qs('loginPass').value;
+  const alertEl = qs('loginAlert');
+  if(!phone||!pass){showAlert(alertEl,'error','يرجى ملء جميع الحقول');return;}
+  // check pass against local first, then against synced Sheets pass
+  let user = USERS.find(u=>u.phone===phone && u.pass===pass);
+  if(!user){showAlert(alertEl,'error','رقم الهاتف أو كلمة المرور غير صحيحة');return;}
+  const remember = document.getElementById('rememberMe')?.checked;
+  try{
+    if(remember) localStorage.setItem('ocean_remember', JSON.stringify({phone,pass}));
+    else         localStorage.removeItem('ocean_remember');
+  }catch{}
+  currentUser = user;
+  initApp();
+}
+
+function doRegister() {
+  const name  = qs('regName').value.trim();
+  const phone = qs('regPhone').value.trim();
+  const pass  = qs('regPass').value;
+  const alertEl = qs('registerAlert');
+  if(!name||!phone||!pass){showAlert(alertEl,'error','يرجى ملء الحقول المطلوبة *');return;}
+  if(USERS.find(u=>u.phone===phone)){showAlert(alertEl,'error','هذا الرقم مسجل مسبقاً');return;}
+  const nu = {
+    id:'u'+Date.now(), name, phone,
+    wa: qs('regWa').value||phone,
+    specialty: qs('regSpecialty').value||'غير محدد',
+    area: qs('regArea').value||'غير محددة',
+    pass
+  };
+  USERS.push(nu);
+  currentUser = nu;
+  saveData();
+  saveToSheets('clients',[nu.id,nu.name,nu.phone,nu.wa,nu.specialty,nu.area,nu.notes||'',nu.pass]);
+  showAlert(alertEl,'success','تم إنشاء الحساب بنجاح!');
+  setTimeout(initApp, 900);
+}
+
+function doLogout() {
+  currentUser=null;
+  if(_syncInterval){ clearInterval(_syncInterval); _syncInterval=null; }
+  qs('mainNav').style.display='none';
+  qs('bottomNav').style.display='none';
+  qs('waFloat').style.display='none';
+  showPage('login');
+}
+
+function initApp() {
+  qs('mainNav').style.display='flex';
+  qs('waFloat').style.display='flex';
+  qs('bottomNav').style.display='grid';
+  qs('navName').textContent = currentUser.name.split(' ')[0];
+  qs('navAvatar').textContent = currentUser.name[0];
+  renderProfile();renderHomeRevs();renderPricing();renderOrders();renderRevs();initCal();
+  loadPricingFromSheets();
+  syncUsersPassFromSheets();
+  showPage('home');
+  startAutoSync();
+}
+
+/* ============================================================ NAVIGATION ============================================================ */
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  qs('page-'+p).classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(el=>el.classList.remove('active'));
+  const nb = qs('nav-'+p);
+  if(nb) nb.classList.add('active');
+  window.scrollTo(0,0);
+}
+function switchAuthTab(t) {
+  document.querySelectorAll('#authTabs .tab-btn').forEach((b,i)=>b.classList.toggle('active',i===(t==='login'?0:1)));
+  qs('loginTab').style.display  = t==='login'   ?'block':'none';
+  qs('registerTab').style.display = t==='register'?'block':'none';
+}
+function toggleTheme(){
+  darkMode=!darkMode;
+  document.body.classList.toggle('light-mode',!darkMode);
+  try{localStorage.setItem('ocean_theme',darkMode?'dark':'light');}catch{}
+}
+
+/* ============================================================ HOME ============================================================ */
+function renderHomeRevs() {
+  qs('heroName').textContent = currentUser?.name.split(' ')[0]||'عميل';
+  qs('homeReviews').innerHTML = REVIEWS.slice(0,2).map(revCard).join('');
+}
+
+/* ============================================================ BOOKING ============================================================ */
+function selectDur(n){
+  selDur=n;
+  document.querySelectorAll('#page-booking .chip').forEach((c,i)=>c.classList.toggle('active',i===n-1));
+  const t=qs('durText');
+  t.style.display='block';
+  t.textContent=`✓ مدة ${n===1?'ساعة واحدة':n===5?'٥ ساعات+':n+' ساعات'} محددة`;
+  if(selDate) renderTimeSlots();
+}
+function initCal(){calMonth=new Date();renderCal();}
+function renderCal(){
+  const y=calMonth.getFullYear(),m=calMonth.getMonth();
+  qs('calLabel').textContent=MONTHS[m]+' '+y;
+  qs('calNames').innerHTML=DAYS.map(d=>`<div class="cal-dname">${d}</div>`).join('');
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  const bookedDays=new Set(BOOKINGS.map(b=>{const d=new Date(b.date);return d.getFullYear()===y&&d.getMonth()===m?d.getDate():null}).filter(Boolean));
+  let html='';
+  for(let i=0;i<first;i++) html+=`<div></div>`;
+  for(let d=1;d<=days;d++){
+    const dt=new Date(y,m,d);
+    const isPast=dt<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const isSel=selDate&&selDate.getFullYear()===y&&selDate.getMonth()===m&&selDate.getDate()===d;
+    const isToday=dt.toDateString()===today.toDateString();
+    const hasBk=bookedDays.has(d);
+    html+=`<div class="cal-day ${isPast?'dis':'avail'} ${isSel?'sel':''} ${isToday?'today':''} ${hasBk?'has-book':''}" onclick="${isPast?'':'selectDate('+y+','+m+','+d+')'}">${d}</div>`;
+  }
+  qs('calGrid').innerHTML=html;
+}
+function changeMonth(dir){
+  calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+dir,1);
+  renderCal();
+}
+function selectDate(y,m,d){
+  selDate=new Date(y,m,d);selTime=null;renderCal();
+  qs('dateLabel').textContent=`${d} ${MONTHS[m]}`;
+  qs('timeSection').style.display='block';
+  qs('bookForm').style.display='none';
+  renderTimeSlots();
+  qs('timeSection').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderTimeSlots(){
+  const hours=[12,13,14,15,16,17,18,19,20,21];
+  const dateStr=selDate?selDate.toISOString().split('T')[0]:'';
+  const taken=BOOKINGS.filter(b=>b.date===dateStr).flatMap(b=>{
+    const start=Number(b.time);const dur=Number(b.duration);
+    return Array.from({length:dur},(_,i)=>start+i);
+  });
+  qs('timeSlots').innerHTML=hours.map(h=>{
+    const blocked=selDur
+      ? Array.from({length:selDur},(_,i)=>h+i).some(hh=>taken.includes(hh)||hh>20)
+      : taken.includes(h);
+    const isSel=selTime===h;
+    const cls=blocked?'taken':isSel?'sel avail':'avail';
+    return `<div class="tslot ${cls}" onclick="${blocked?'':'selTime_f('+h+')'}">${fmtTime(h)}</div>`;
+  }).join('');
+}
+function selTime_f(h){
+  selTime=h;renderTimeSlots();
+  const u=currentUser;
+  if(u){qs('fillName').textContent=u.name;qs('fillPhone').textContent=u.phone;}
+  qs('bookForm').style.display='block';
+  qs('bookForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function confirmBooking(){
+  if(!selDur){showAlert(qs('bookAlert'),'error','اختر مدة الجلسة أولاً');return;}
+  if(!selDate){showAlert(qs('bookAlert'),'error','اختر يوم الحجز');return;}
+  if(!selTime){showAlert(qs('bookAlert'),'error','اختر وقت الحجز');return;}
+  const details=qs('bookDetails').value;
+  const u=currentUser;
+  const bk={
+    id:'BK-'+Date.now().toString().slice(-6),
+    date:selDate.toISOString().split('T')[0],
+    time:selTime,duration:selDur,
+    client:u.name,phone:u.phone,details,userId:u.id
+  };
+  BOOKINGS.push(bk);
+  const order={
+    id:'ORD-'+Date.now().toString().slice(-6),
+    type:'جلسة تصوير',
+    date:bk.date,time:fmtTime(selTime),
+    status:'pending',userId:u.id,details
+  };
+  ORDERS.push(order);
+  NOTIFS.unshift({text:`تم تأكيد حجزك · ${d2ar(selDate)} ${fmtTime(selTime)}`,time:'الآن',read:false});
+  saveData();
+  saveToSheets('bookings',[bk.id,bk.client,bk.phone,bk.date,bk.time,bk.duration,bk.details]);
+  lastBooking=bk;
+  const txt=`📅 ${d2ar(selDate)}\n🕐 ${fmtTime(selTime)}\n⏱️ ${selDur} ساعة\n🆔 ${bk.id}`;
+  qs('bookSuccessText').textContent=txt;
+  selDur=null;selDate=null;selTime=null;
+  qs('bookDetails').value='';
+  qs('bookForm').style.display='none';
+  qs('timeSection').style.display='none';
+  initCal();
+  showModal('bookSuccessModal');
+}
+
+/* ============================================================ ORDERS ============================================================ */
+function renderOrders(tab='active'){
+  const myOrders   = ORDERS.filter(o=>o.userId===currentUser?.id||o.clientPhone===currentUser?.phone);
+  const myBookings = BOOKINGS.filter(b=>b.phone===currentUser?.phone||b.userId===currentUser?.id);
+  const statusMap  = {
+    'pending':   ['قيد الانتظار','b-amber'],
+    'جديد':      ['جديد','b-teal'],
+    'done':      ['مكتمل','b-green'],
+    'مكتمل':    ['مكتمل','b-green'],
+    'cancelled': ['ملغي','b-red'],
+    'ملغي':     ['ملغي','b-red'],
+    'inprogress':['قيد التنفيذ','b-blue'],
+    'قيد التنفيذ':['قيد التنفيذ','b-blue'],
+  };
+
+  function orderCard(o){
+    const [st,bc] = statusMap[o.status]||['—','b-teal'];
+    const isDone  = ['done','مكتمل'].includes(o.status);
+    const isInProg= ['inprogress','قيد التنفيذ'].includes(o.status);
+    const steps   = [
+      {icon:'📋', label:'تم استلام الطلب', done:true},
+      {icon:'⚙️', label:'قيد التنفيذ',     done:isDone||isInProg},
+      {icon:'✅', label:'مكتمل',            done:isDone},
+    ];
+    const curr = steps.findIndex(x=>!x.done);
+    return `<div class="glass-card mb-2">
+      <div class="flex items-c jc-sb mb-2">
+        <div>
+          <div class="fw-7">${o.type||'طلب خدمة'} <span class="fs-12 tc-3">· ${o.id}</span></div>
+          <div class="fs-12 tc-3">${o.date||''}${o.time?' — '+o.time:''}</div>
+        </div>
+        <span class="badge ${bc}">${st}</span>
+      </div>
+      ${o.details?`<div class="fs-12 tc-2 mb-2">${o.details}</div>`:''}
+      ${o.note?`<div style="padding:7px 10px;border-radius:8px;background:var(--teal-dim);border:1px solid rgba(0,229,204,0.15);font-size:12px;color:var(--teal);margin-bottom:10px">💬 ملاحظة: ${o.note}</div>`:''}
+      <div class="track-wrap">${steps.map((s,i)=>`
+        <div class="track-step ${s.done?'done':''} ${i===curr?'curr':''}">
+          <div class="step-dot">${s.icon}</div>
+          <div style="padding-top:8px"><div class="fs-13 fw-7">${s.label}</div></div>
+        </div>`).join('')}</div>
+      ${o.assignee?`<div class="fs-11 tc-3 mt-1" style="text-align:end">👤 المسؤول: ${o.assignee}</div>`:''}
+    </div>`;
+  }
+
+  function bookingCard(b){
+    const isDone = (b.status||'') === 'مكتمل';
+    return `<div class="glass-card mb-2">
+      <div class="flex items-c jc-sb mb-2">
+        <div>
+          <div class="fw-7">جلسة تصوير <span class="fs-12 tc-3">· ${b.id}</span></div>
+          <div class="fs-12 tc-3">${b.date||''} — ${b.time!==undefined?fmtTime(b.time):''}</div>
+        </div>
+        <span class="badge ${isDone?'b-green':'b-amber'}">${isDone?'مكتملة':'محجوزة'}</span>
+      </div>
+      ${b.details?`<div class="fs-12 tc-2 mb-2">${b.details}</div>`:''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="badge b-teal">⏱️ ${b.duration} ساعة</div>
+        ${b.phone?`<div class="badge b-blue">📞 ${b.phone}</div>`:''}
+      </div>
+      <div class="track-wrap" style="margin-top:12px">
+        <div class="track-step done"><div class="step-dot">📋</div><div style="padding-top:8px"><div class="fs-13 fw-7">تأكيد الحجز</div></div></div>
+        <div class="track-step ${isDone?'done':'curr'}"><div class="step-dot">📸</div><div style="padding-top:8px"><div class="fs-13 fw-7">يوم الجلسة</div></div></div>
+        <div class="track-step ${isDone?'done':''}"><div class="step-dot">✅</div><div style="padding-top:8px"><div class="fs-13 fw-7">مكتملة</div></div></div>
+      </div>
+    </div>`;
+  }
+
+  let html = '';
+  if(tab==='active'){
+    const active = myOrders.filter(o=>!['done','مكتمل','cancelled','ملغي'].includes(o.status));
+    html = active.length ? active.map(orderCard).join('') : '<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">لا توجد طلبات نشطة</div></div>';
+  } else if(tab==='bookings'){
+    html = myBookings.length ? myBookings.map(bookingCard).join('') : '<div class="empty"><div class="empty-icon">📅</div><div class="empty-text">لا توجد حجوزات</div></div>';
+  } else {
+    const done = myOrders.filter(o=>['done','مكتمل','cancelled','ملغي'].includes(o.status));
+    html = done.length ? done.map(orderCard).join('') : '<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">لا توجد طلبات سابقة</div></div>';
+  }
+  qs('ordersList').innerHTML = html;
+}
+
+function switchOrdersTab(t){
+  const tabs = document.querySelectorAll('#page-orders .tab-btn');
+  const map  = ['active','bookings','history'];
+  tabs.forEach((b,i)=>b.classList.toggle('active', map[i]===t));
+  renderOrders(t);
+}
+
+async function manualSync(){
+  const btn = qs('syncBtn');
+  if(btn){ btn.querySelector('span').textContent='جاري...'; btn.disabled=true; }
+  await syncFromSheets();
+  if(btn){ btn.querySelector('span').textContent='تحديث'; btn.disabled=false; }
+  showSyncStatusBar('⚡','تم التحديث');
+}
+
+function showSyncStatusBar(icon, text){
+  const bar = qs('syncStatusBar');
+  if(!bar) return;
+  qs('syncStatusIcon').textContent = icon;
+  qs('syncStatusText').textContent  = text;
+  bar.style.display = 'flex';
+  setTimeout(()=>{ bar.style.display='none'; }, 3000);
+}
+
+/* ============================================================ PROFILE ============================================================ */
+function renderProfile(){
+  if(!currentUser)return;
+  const u=currentUser;
+  qs('profAv').textContent=u.name[0];
+  qs('profName').textContent=u.name;
+  qs('profSpec').textContent=u.specialty;
+  qs('profArea').textContent=u.area;
+  qs('profPhone').textContent=u.phone;
+  qs('profWa').textContent=u.wa||u.phone;
+  qs('profAreaD').textContent=u.area;
+}
+
+/* ============================================================ PRICING ============================================================ */
+function renderPricing(){
+  qs('priceGrid').innerHTML=PRICING.map(p=>`
+    <div class="price-card ${p.feat?'feat':''}">
+      <div style="font-size:26px;margin-bottom:0.5rem">${p.icon}</div>
+      <div class="fw-9" style="font-size:16px;margin-bottom:4px">${p.name}</div>
+      <div class="p-amount">${p.price}</div>
+      <div class="p-period">${p.period}</div>
+      <ul class="p-features">
+        ${p.features.map(f=>`<li><span class="p-check">✓</span>${f}</li>`).join('')}
+      </ul>
+      ${p.extras?`<div class="fs-12 tc-3 mt-2">${p.extras}</div>`:''}
+      <button class="btn btn-outline btn-full btn-sm mt-2" onclick="openWhatsApp()">اطلب الآن</button>
+    </div>
+  `).join('');
+}
+
+/* ============================================================ REVIEWS ============================================================ */
+function revCard(r){
+  return `<div class="rev-card">
+    <div class="rev-stars">${'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)}</div>
+    <div class="rev-text">${r.text}</div>
+    <div class="reviewer"><div class="rev-av">${r.avatar}</div>
+    <div><div class="rev-name">${r.name}</div><div class="rev-role">${r.role} · ${r.area}</div></div></div>
+  </div>`;
+}
+function renderRevs(){ qs('revGrid').innerHTML=REVIEWS.map(revCard).join(''); }
+function openRevModal(){ showModal('revModal'); }
+function setRating(n){ revRating=n; }
+function submitReview(){
+  const txt=qs('revText').value.trim();
+  if(!txt){return;}
+  REVIEWS.unshift({name:currentUser.name,role:currentUser.specialty,area:currentUser.area,rating:revRating,text:txt,avatar:currentUser.name[0]});
+  saveData();closeModal('revModal');renderRevs();renderHomeRevs();
+}
+
+/* ============================================================ SERVICE MODAL ============================================================ */
+function openSvcModal(key){
+  const svc=SVCS[key];if(!svc)return;
+  qs('svcModalContent').innerHTML=`
+    <div style="font-size:32px;margin-bottom:.5rem">${svc.icon}</div>
+    <div class="fw-9" style="font-size:17px;margin-bottom:4px">${svc.name}</div>
+    <div class="fs-13 tc-2 mb-1">${svc.desc}</div>
+    <div class="badge b-teal mb-3">${svc.price}</div>
+    <div id="svcFormAlert"></div>
+    ${svc.fields.map((f,i)=>`
+      <div class="form-group"><label class="form-label">${f.label}</label>
+      ${f.type==='select'?`<select class="form-control" id="sf_${i}"><option value="">اختر</option>${f.options.map(o=>`<option>${o}</option>`).join('')}</select>`
+        :f.type==='textarea'?`<textarea class="form-control" id="sf_${i}" rows="2" placeholder="${f.placeholder||''}"></textarea>`
+        :`<input type="text" class="form-control" id="sf_${i}" placeholder="${f.placeholder||''}">`}
+      </div>
+    `).join('')}
+    <button class="btn btn-primary btn-full btn-lg mt-1" onclick="submitSvc('${key}')">إرسال الطلب</button>
+  `;
+  showModal('svcModal');
+}
+function submitSvc(key){
+  const svc=SVCS[key];
+  const vals=svc.fields.map((_,i)=>qs('sf_'+i)?.value||'');
+  const order={
+    id:'ORD-'+Date.now().toString().slice(-6),
+    type:svc.name,date:new Date().toISOString().split('T')[0],
+    status:'pending',userId:currentUser.id,details:vals.join(' | ')
+  };
+  ORDERS.push(order);
+  NOTIFS.unshift({text:`تم استلام طلبك — ${svc.name} · ${order.id}`,time:'الآن',read:false});
+  saveData();
+  saveToSheets('orders',[order.id,svc.name,order.date,'','pending',currentUser.name,currentUser.phone,order.details]);
+  closeModal('svcModal');showPage('orders');renderOrders();
+}
+
+/* ============================================================ NOTIFICATIONS ============================================================ */
+function showNotifications(){
+  qs('notifList').innerHTML=NOTIFS.length?NOTIFS.map(n=>`
+    <div class="glass-card mb-2" style="padding:1rem">
+      <div class="fs-13">${n.text}</div>
+      <div class="fs-12 tc-3 mt-1">${n.time}</div>
+    </div>
+  `).join(''):'<div class="empty"><div class="empty-icon">🔔</div><div class="empty-text">لا توجد إشعارات</div></div>';
+  showModal('notifModal');
+  qs('notifDot').style.display='none';
+  NOTIFS.forEach(n=>n.read=true);
+  saveData();
+}
+
+/* ============================================================ WA ============================================================ */
+function openWhatsApp(){ window.open(`https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent('مرحباً، أريد الاستفسار عن خدمات '+CONFIG.COMPANY_NAME)}`,'_blank'); }
+function shareBookWA(){
+  const b=lastBooking;
+  const msg=`مرحباً ${CONFIG.COMPANY_NAME}، تم تأكيد حجزي:\n📅 ${d2ar(new Date(b.date))}\n🕐 ${fmtTime(b.time)}\n⏱️ مدة ${b.duration} ساعة\n🆔 ${b.id}`;
+  window.open(`https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+/* ============================================================ MODALS ============================================================ */
+function showModal(id){qs(id).classList.add('open')}
+function closeModal(id){qs(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)});
+});
+
+/* ============================================================ ALERT ============================================================ */
+function showAlert(el,type,msg){
+  if(!el)return;
+  el.innerHTML=`<div class="alert alert-${type==='error'?'error':type==='success'?'success':'info'}">${msg}</div>`;
+  setTimeout(()=>{if(el)el.innerHTML=''},4000);
+}
+
+/* ============================================================ UTILS ============================================================ */
+function qs(id){return document.getElementById(id)}
+function fmtTime(h){ const p=h<12?'ص':h===12?'م ظهراً':h<18?'م':'م'; const h12=h>12?h-12:h===0?12:h; return `${h12}:00 ${p}`; }
+function d2ar(d){ if(!d||isNaN(d.getTime()))return '—'; return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+
+/* ============================================================ REMEMBER ME ============================================================ */
+function initRememberToggle(){
+  const cb  = document.getElementById('rememberMe');
+  const tog = document.getElementById('rememberToggle');
+  const dot = document.getElementById('rememberDot');
+  if(!cb||!tog||!dot) return;
+  function refresh(){
+    tog.style.background = cb.checked ? 'linear-gradient(135deg,var(--teal),#00B8A0)' : 'var(--glass)';
+    tog.style.borderColor= cb.checked ? 'var(--teal)' : 'var(--glass-b)';
+    dot.style.background = cb.checked ? '#fff' : 'var(--t3)';
+    dot.style.right      = cb.checked ? 'calc(100% - 19px)' : '3px';
+    dot.style.boxShadow  = cb.checked ? '0 2px 8px rgba(0,229,204,0.5)' : 'none';
+  }
+  cb.addEventListener('change', refresh);
+  refresh();
+}
+
+function checkAutoLogin(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('ocean_remember')||'null');
+    if(saved && saved.phone && saved.pass){
+      const user = USERS.find(u=>u.phone===saved.phone && u.pass===saved.pass);
+      if(user){
+        qs('loginPhone').value = saved.phone;
+        qs('loginPass').value  = saved.pass;
+        const cb = document.getElementById('rememberMe');
+        if(cb){ cb.checked=true; initRememberToggle(); }
+        currentUser=user; initApp(); return true;
+      }
+    }
+  }catch{}
+  return false;
+}
+
+/* ============================================================ AUTO SYNC ============================================================ */
+let _lastSyncTime = null;
+let _syncInterval  = null;
+
+// ← مهم: لما الداشبورد يغير ocean_pricing في نفس المتصفح — يظهر فوراً
+window.addEventListener('storage', function(e) {
+  if (e.key === 'ocean_pricing' && e.newValue) {
+    try {
+      const p = JSON.parse(e.newValue);
+      if (Array.isArray(p) && p.length) {
+        PRICING = p;
+        renderPricing();
+      }
+    } catch {}
+  }
+});
+
+async function startAutoSync(){
+  if(_syncInterval) return;
+  await syncFromSheets();
+  // كل 15 ثانية بدل 30 — أسرع استجابة للتغييرات
+  _syncInterval = setInterval(async()=>{ await pollAndSync(); }, 15000);
+}
+
+async function pollAndSync(){
+  if(!CONFIG.USE_SHEETS||!CONFIG.SHEETS_URL||CONFIG.SHEETS_URL.includes('YOUR_SCRIPT_ID')) return;
+  try{
+    const res = await fetch(CONFIG.SHEETS_URL+'?action=poll'+(_lastSyncTime ? '&since='+encodeURIComponent(_lastSyncTime) : ''));
+    const json = await res.json();
+    if(json.ok && json.hasNew){ await syncFromSheets(); }
+    else {
+      // حتى لو مفيش جديد في الطلبات — تحقق من الأسعار (بتتغير من الداشبورد)
+      await loadPricingFromSheets();
+    }
+  }catch{}
+}
+
+async function syncFromSheets(){
+  if(!CONFIG.USE_SHEETS||!CONFIG.SHEETS_URL||CONFIG.SHEETS_URL.includes('YOUR_SCRIPT_ID')) return;
+  try{
+    const res  = await sheetsAPI('readAll',{});
+    if(!res) return;
+    let changed = false;
+    if(res.orders   && res.orders.length)   { ORDERS   = mapOrders(res.orders);   changed=true; }
+    if(res.bookings && res.bookings.length)  { BOOKINGS = mapBookings(res.bookings); changed=true; }
+    if(res.clients  && res.clients.length)   { USERS    = mergeUsers(res.clients);  changed=true; }
+    if(res.team     && res.team.length)       { TEAM_STAFF = res.team; try{localStorage.setItem('ocean_team',JSON.stringify(res.team));}catch{} }
+    if(res.reviews  && res.reviews.length)   { REVIEWS  = mapReviews(res.reviews);  changed=true; }
+    if(res.pricing  && res.pricing.length)   {
+      const pricingStr = JSON.stringify(res.pricing);
+      const oldStr     = JSON.stringify(PRICING);
+      if(pricingStr !== oldStr) {
+        PRICING = res.pricing;
+        try{ localStorage.setItem('ocean_pricing', pricingStr); }catch{}
+        renderPricing();
+        changed = true;
+      }
+    }
+    if(changed){
+      saveData();
+      renderOrders(); renderHomeRevs(); renderRevs();
+      _lastSyncTime = res.timestamp || new Date().toISOString();
+      showSyncToast();
+    }
+  }catch(e){}
+}
+
+function mapOrders(rows){
+  return rows.map(r=>({
+    id:r[0], type:r[1], date:r[2], time:r[3], status:r[4]||'جديد',
+    clientName:r[5], clientPhone:r[6], details:r[7], note:r[8], assignee:r[9]
+  }));
+}
+function mapBookings(rows){
+  return rows.map(r=>({
+    id:r[0], client:r[1], phone:r[2], date:r[3], time:r[4], duration:r[5], details:r[6]
+  }));
+}
+function mergeUsers(rows){
+  const merged = [...USERS];
+  rows.forEach(r=>{
+    const nu = {id:r[0],name:r[1],phone:r[2],wa:r[3],specialty:r[4],area:r[5]};
+    const idx = merged.findIndex(u=>u.phone===nu.phone);
+    if(idx===-1) merged.push(nu);
+  });
+  return merged;
+}
+function mapReviews(rows){
+  return rows.map(r=>({
+    id:r[0], name:r[1], role:r[2], area:r[3], rating:Number(r[4])||5,
+    text:r[5], avatar:(r[1]||'?')[0]
+  }));
+}
+
+let _syncToastTimeout;
+function showSyncToast(){
+  let t = document.getElementById('syncToast');
+  if(!t){
+    t = document.createElement('div');
+    t.id='syncToast';
+    t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:9999;padding:8px 18px;border-radius:100px;font-size:12.5px;font-weight:700;background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.2);color:#93C5FD;display:flex;align-items:center;gap:6px;opacity:0;transition:opacity 0.3s;font-family:"Cairo",sans-serif;white-space:nowrap';
+    document.body.appendChild(t);
+  }
+  t.innerHTML='⚡ تم تحديث البيانات تلقائياً';
+  t.style.opacity='1';
+  clearTimeout(_syncToastTimeout);
+  _syncToastTimeout = setTimeout(()=>{ t.style.opacity='0'; }, 2500);
+}
+
+/* ============================================================ PARTICLES ============================================================ */
+function initParticles(){
+  const container = document.getElementById('particles');
+  if(!container) return;
+  const count = 12;
+  for(let i=0; i<count; i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*4+2;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*20+12}s;
+      animation-delay:${Math.random()*15}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+/* ============================================================ INIT ============================================================ */
+document.addEventListener('DOMContentLoaded',()=>{
+  try{
+    const saved=localStorage.getItem('ocean_theme');
+    if(saved==='light'){ darkMode=false; document.body.classList.add('light-mode'); }
+  }catch{}
+  qs('registerTab').style.display='none';
+  qs('loginTab').style.display='block';
+  renderCal();
+  initRememberToggle();
+  initParticles();
+  if(!checkAutoLogin()){}
+});
+</script>
+<div id="siteFooter" style="text-align:center;padding:20px 16px 100px;font-family:'Cairo',sans-serif;font-size:11.5px;color:rgba(212,241,244,0.3);line-height:1.8">
+  <div style="margin-bottom:4px;font-weight:600;letter-spacing:0.3px">© 2025 Ocean Media — All Rights Reserved</div>
+  <div>Founded & Owned by <span style="color:rgba(37,99,235,0.85);font-weight:700">Loay Hossam</span> &amp; <span style="color:rgba(37,99,235,0.85);font-weight:700">Ahmed El-Geraichi</span></div>
+</div>
+</body>
+</html>

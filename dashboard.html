@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ocean — لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   OCEAN DASHBOARD v3 — Admin · Manager · Employee
+============================================================ */
+:root {
+  --deep:    #04080F;
+  --dark:    #070E1A;
+  --card:    #0B1626;
+  --card2:   #0E1C30;
+  --blue:    #0EA5E9;
+  --light:   #38BDF8;
+  --aqua:    #7DD3FC;
+  --indigo:  #6366F1;
+  --violet:  #8B5CF6;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger:  #EF4444;
+  --rose:    #F43F5E;
+
+  --glass:   rgba(255,255,255,0.042);
+  --glass-b: rgba(255,255,255,0.075);
+  --glass-h: rgba(14,165,233,0.07);
+
+  --t1:  #F0F9FF;
+  --t2:  rgba(224,242,254,0.68);
+  --t3:  rgba(224,242,254,0.36);
+
+  --r1:8px; --r2:14px; --r3:20px; --r4:28px; --r5:38px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --tr: all 0.26s var(--ease);
+  --glow-b: 0 0 40px rgba(14,165,233,0.16),0 0 80px rgba(14,165,233,0.06);
+  --glow-i: 0 0 40px rgba(99,102,241,0.16),0 0 80px rgba(99,102,241,0.06);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--deep);
+  color:var(--t1);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 5%, rgba(14,165,233,0.05) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 70% at 85% 95%, rgba(99,102,241,0.04) 0%,transparent 55%);
+}
+
+/* ── Screens ── */
+.screen{display:none;min-height:100vh;position:relative;z-index:1}
+.screen.active{display:flex}
+
+/* ============================================================
+   LOGIN SCREEN
+============================================================ */
+#loginScreen{
+  align-items:center;justify-content:center;
+  padding:2rem;
+  background:radial-gradient(ellipse 100% 80% at 50% 50%, rgba(14,165,233,0.04) 0%,transparent 65%);
+}
+.login-card{
+  width:100%;max-width:420px;
+  background:var(--glass);
+  border:1px solid var(--glass-b);
+  border-radius:var(--r4);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  padding:2.5rem 2rem;
+  box-shadow:0 24px 64px rgba(0,0,0,0.5);
+}
+.login-brand{text-align:center;margin-bottom:2rem}
+.brand-mark{
+  width:72px;height:72px;border-radius:22px;
+  background:linear-gradient(135deg,var(--blue),var(--indigo));
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;margin:0 auto 1rem;
+  box-shadow:0 8px 32px rgba(14,165,233,0.28);
+}
+.brand-name{font-size:24px;font-weight:900;letter-spacing:-0.5px;margin-bottom:3px;
+  background:linear-gradient(135deg,#fff,var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.brand-sub{font-size:12.5px;color:var(--t3)}
+
+/* ============================================================
+   DASHBOARD LAYOUT
+============================================================ */
+#dashScreen{flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:200;
+  height:60px;
+  background:rgba(4,8,15,0.9);
+  backdrop-filter:blur(28px);
+  border-bottom:1px solid rgba(255,255,255,0.055);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;
+  flex-shrink:0;
+}
+.topbar-logo{
+  display:flex;align-items:center;gap:10px;
+}
+.topbar-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--blue),var(--indigo));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:900;
+}
+.topbar-title{font-size:17px;font-weight:900;
+  background:linear-gradient(135deg,#fff,var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.user-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:100px;padding:5px 14px 5px 8px;
+  cursor:pointer;transition:var(--tr);
+}
+.user-pill:hover{border-color:rgba(14,165,233,0.25)}
+.user-av{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.user-info{line-height:1.2}
+.user-name{font-size:13px;font-weight:700}
+.user-role{font-size:10.5px;color:var(--t3)}
+
+/* ── Sidebar + Main ── */
+.dash-body{display:flex;flex:1;min-height:0}
+.sidebar{
+  width:220px;flex-shrink:0;
+  background:rgba(7,14,26,0.8);
+  border-left:1px solid rgba(255,255,255,0.05);
+  padding:1.2rem 0;
+  overflow-y:auto;
+  position:sticky;top:60px;
+  height:calc(100vh - 60px);
+}
+@media(max-width:768px){
+  .sidebar{
+    position:fixed;top:60px;right:0;bottom:0;
+    z-index:100;transform:translateX(100%);transition:transform .28s var(--ease);
+    width:240px;
+  }
+  .sidebar.open{transform:translateX(0);box-shadow:-8px 0 40px rgba(0,0,0,0.5)}
+}
+.nav-section{margin-bottom:0.5rem}
+.nav-label{
+  font-size:10px;font-weight:700;color:var(--t3);
+  letter-spacing:1px;text-transform:uppercase;
+  padding:0.6rem 1.2rem;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 1.2rem;cursor:pointer;
+  font-size:13px;font-weight:600;color:var(--t2);
+  transition:var(--tr);border-right:3px solid transparent;
+  position:relative;
+}
+.nav-item:hover{color:var(--t1);background:var(--glass-h)}
+.nav-item.active{
+  color:var(--blue);
+  background:rgba(14,165,233,0.08);
+  border-right-color:var(--blue);
+}
+.nav-item .n-icon{font-size:17px;width:22px;text-align:center}
+.nav-badge{
+  margin-right:auto;
+  background:var(--blue);color:#fff;
+  font-size:10px;font-weight:800;
+  border-radius:100px;padding:1px 7px;
+  min-width:20px;text-align:center;
+}
+
+.main-content{flex:1;padding:1.5rem;overflow-y:auto;min-height:0}
+@media(max-width:768px){.main-content{padding:1rem}}
+
+/* ── Panels ── */
+.panel{display:none;animation:fadeIn .24s var(--ease)}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── Glass cards ── */
+.glass{background:var(--glass);border:1px solid var(--glass-b);border-radius:var(--r3);backdrop-filter:blur(20px);transition:var(--tr)}
+.glass-card{background:var(--glass);border:1px solid var(--glass-b);border-radius:var(--r3);backdrop-filter:blur(20px);padding:1.3rem;transition:var(--tr)}
+.glass-card:hover{border-color:rgba(14,165,233,0.18)}
+.card-blue{border-color:rgba(14,165,233,0.28);background:rgba(14,165,233,0.06)}
+.card-green{border-color:rgba(34,197,94,0.28);background:rgba(34,197,94,0.05)}
+.card-amber{border-color:rgba(245,158,11,0.28);background:rgba(245,158,11,0.05)}
+.card-purple{border-color:rgba(99,102,241,0.28);background:rgba(99,102,241,0.06)}
+.card-red{border-color:rgba(244,63,94,0.28);background:rgba(244,63,94,0.05)}
+
+/* ── Stat cards ── */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-bottom:1.2rem}
+@media(min-width:900px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1200px){.stats-grid{grid-template-columns:repeat(5,1fr)}}
+.stat-card{
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:var(--r3);padding:1.1rem;
+  position:relative;overflow:hidden;transition:var(--tr);
+}
+.stat-card::after{content:'';position:absolute;bottom:-12px;right:-12px;width:50px;height:50px;border-radius:50%;background:rgba(14,165,233,0.06)}
+.stat-card.s-blue{border-color:rgba(14,165,233,0.28);background:rgba(14,165,233,0.06)}
+.stat-card.s-green{border-color:rgba(34,197,94,0.28);background:rgba(34,197,94,0.05)}
+.stat-card.s-amber{border-color:rgba(245,158,11,0.28);background:rgba(245,158,11,0.05)}
+.stat-card.s-purple{border-color:rgba(99,102,241,0.28);background:rgba(99,102,241,0.06)}
+.stat-card.s-rose{border-color:rgba(244,63,94,0.28);background:rgba(244,63,94,0.05)}
+.stat-val{font-size:28px;font-weight:900}
+.s-blue .stat-val{color:var(--blue)}
+.s-green .stat-val{color:#4ade80}
+.s-amber .stat-val{color:#fbbf24}
+.s-purple .stat-val{color:#a78bfa}
+.s-rose .stat-val{color:#fb7185}
+.stat-lbl{font-size:11px;color:var(--t3);font-weight:700;margin-top:2px}
+.stat-delta{font-size:11px;color:#4ade80;font-weight:600;margin-top:4px}
+.stat-delta.neg{color:#f87171}
+
+/* ── Page header ── */
+.page-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.7rem}
+.page-hd-title{font-size:20px;font-weight:900}
+.page-hd-sub{font-size:13px;color:var(--t3);margin-top:2px}
+
+/* ── Toolbar ── */
+.toolbar{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.toolbar .fc{flex:1;min-width:160px}
+
+/* ── Table ── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r3);border:1px solid var(--glass-b)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead{background:rgba(14,165,233,0.08)}
+th{padding:10px 14px;text-align:right;font-weight:700;color:var(--t2);white-space:nowrap;border-bottom:1px solid var(--glass-b)}
+td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--glass-h)}
+.td-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700}
+.b-blue{background:rgba(14,165,233,0.13);color:var(--blue);border:1px solid rgba(14,165,233,0.22)}
+.b-green{background:rgba(34,197,94,0.1);color:#4ade80;border:1px solid rgba(34,197,94,0.2)}
+.b-amber{background:rgba(245,158,11,0.1);color:#fbbf24;border:1px solid rgba(245,158,11,0.2)}
+.b-red{background:rgba(239,68,68,0.1);color:#f87171;border:1px solid rgba(239,68,68,0.2)}
+.b-purple{background:rgba(99,102,241,0.1);color:#a78bfa;border:1px solid rgba(99,102,241,0.2)}
+.b-rose{background:rgba(244,63,94,0.1);color:#fb7185;border:1px solid rgba(244,63,94,0.2)}
+.b-indigo{background:rgba(99,102,241,0.12);color:#818cf8;border:1px solid rgba(99,102,241,0.25)}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--r2);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:var(--tr);border:none}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--light));color:#fff;box-shadow:0 4px 16px rgba(14,165,233,0.32)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(14,165,233,0.45)}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass-b);color:var(--t1)}
+.btn-ghost:hover{background:var(--glass-h);border-color:var(--blue);color:var(--blue)}
+.btn-danger{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.22);color:#f87171}
+.btn-danger:hover{background:rgba(239,68,68,0.18)}
+.btn-success{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.22);color:#4ade80}
+.btn-success:hover{background:rgba(34,197,94,0.18)}
+.btn-amber{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.22);color:#fbbf24}
+.btn-sm{padding:5px 12px;font-size:12px;border-radius:var(--r1)}
+.btn-xs{padding:3px 9px;font-size:11px;border-radius:7px}
+.btn-full{width:100%}
+.btn-icon-sq{width:34px;height:34px;padding:0;border-radius:var(--r1)}
+
+/* ── Forms ── */
+.form-group{margin-bottom:.9rem}
+.form-label{display:block;margin-bottom:4px;font-size:12px;font-weight:700;color:var(--t2)}
+.form-control{width:100%;padding:10px 13px;background:var(--glass);border:1px solid var(--glass-b);border-radius:var(--r2);color:var(--t1);font-family:'Cairo',sans-serif;font-size:13px;transition:var(--tr);outline:none}
+.form-control:focus{border-color:var(--blue);background:rgba(14,165,233,0.05);box-shadow:0 0 0 3px rgba(14,165,233,0.1)}
+.form-control::placeholder{color:var(--t3)}
+select.form-control option{background:#0B1626;color:#F0F9FF}
+textarea.form-control{resize:vertical;min-height:80px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9rem}
+
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;z-index:800;background:rgba(4,8,15,0.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex;animation:fadeIn .2s var(--ease)}
+.modal{background:var(--card);border:1px solid var(--glass-b);border-radius:var(--r4);padding:1.75rem;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;position:relative;animation:slideUp .24s var(--ease)}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.modal-close{position:absolute;top:1rem;left:1rem;width:28px;height:28px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-b);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--t2);transition:var(--tr)}
+.modal-close:hover{background:rgba(239,68,68,0.1);color:#f87171}
+.modal-title{font-size:17px;font-weight:900;margin-bottom:1.2rem}
+
+/* ── Alert ── */
+.alert{padding:9px 13px;border-radius:var(--r2);font-size:12.5px;font-weight:600;margin-bottom:.9rem;display:flex;align-items:center;gap:8px}
+.alert-success{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.18);color:#4ade80}
+.alert-error{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.18);color:#f87171}
+.alert-info{background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.18);color:var(--blue)}
+.alert-warn{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.18);color:#fbbf24}
+
+/* ── Sync badge ── */
+.sync-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#4ade80;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.18);border-radius:100px;padding:3px 10px}
+.sync-badge.syncing{color:#fbbf24;background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.18)}
+.sync-badge.error{color:#f87171;background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.18)}
+.sync-badge.offline{color:var(--t3);background:var(--glass);border-color:var(--glass-b)}
+
+/* ── Tabs ── */
+.tabs{display:flex;gap:4px;padding:4px;background:var(--glass);border:1px solid var(--glass-b);border-radius:var(--r2);margin-bottom:1.1rem}
+.tab-btn{flex:1;padding:8px 6px;border-radius:9px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--t3);transition:var(--tr)}
+.tab-btn.active{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(14,165,233,0.3)}
+
+/* ── Chart bars ── */
+.chart-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.chart-bar-label{width:120px;font-size:11.5px;color:var(--t2);font-weight:600;text-align:right;flex-shrink:0}
+.chart-bar-track{flex:1;height:7px;background:var(--glass-b);border-radius:4px;overflow:hidden}
+.chart-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--light));border-radius:4px;transition:width .6s var(--ease)}
+.chart-bar-val{width:28px;font-size:12px;font-weight:700;color:var(--blue)}
+
+/* ── Role pill ── */
+.role-admin{color:#fb7185;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.22)}
+.role-manager{color:#a78bfa;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.22)}
+.role-employee{color:#38bdf8;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.22)}
+
+/* ── Permissions grid ── */
+.perm-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.perm-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r1);background:var(--glass);border:1px solid var(--glass-b);font-size:12px;font-weight:600;cursor:pointer;transition:var(--tr)}
+.perm-item.on{background:rgba(14,165,233,0.1);border-color:rgba(14,165,233,0.25);color:var(--blue)}
+.perm-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--glass-b);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;transition:var(--tr)}
+.perm-item.on .perm-check{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* ── Timeline ── */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:.9rem;padding-bottom:1.2rem;position:relative}
+.tl-item:not(:last-child)::before{content:'';position:absolute;right:19px;top:38px;bottom:0;width:2px;background:var(--glass-b)}
+.tl-dot{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid var(--glass-b);background:var(--glass)}
+.tl-done .tl-dot{border-color:var(--blue);background:rgba(14,165,233,0.12)}
+
+/* ── Empty ── */
+.empty{text-align:center;padding:3rem 1rem}
+.empty-icon{font-size:40px;margin-bottom:.75rem}
+.empty-text{font-size:14px;color:var(--t3);font-weight:600}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:rgba(14,165,233,0.22);border-radius:2px}
+
+/* ── Utils ── */
+.mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}
+.mb-1{margin-bottom:.5rem}.mb-2{margin-bottom:1rem}.mb-3{margin-bottom:1.5rem}
+.flex{display:flex}.items-c{align-items:center}.jc-sb{justify-content:space-between}.gap-1{gap:.5rem}.gap-2{gap:1rem}
+.f1{flex:1}.fw-7{font-weight:700}.fw-9{font-weight:900}
+.fs-11{font-size:11px}.fs-12{font-size:12px}.fs-13{font-size:13px}.fs-14{font-size:14px}
+.tc-b{color:var(--blue)}.tc-2{color:var(--t2)}.tc-3{color:var(--t3)}
+.text-center{text-align:center}
+.divider{border:none;border-top:1px solid rgba(255,255,255,0.05);margin:1.2rem 0}
+.spinner{width:32px;height:32px;border-radius:50%;border:3px solid var(--glass-b);border-top-color:var(--blue);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-center{display:flex;align-items:center;justify-content:center;padding:3rem;gap:1rem;flex-direction:column}
+
+/* ── Hamburger (mobile) ── */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+@media(max-width:768px){.hamburger{display:flex}}
+.hamburger span{width:22px;height:2px;background:var(--t2);border-radius:2px;transition:var(--tr)}
+
+/* ── Responsive ── */
+@media(max-width:600px){
+  .g2,.g3{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .tbl-wrap{font-size:12px}
+  th,td{padding:8px 10px}
+  .page-hd{flex-direction:column;align-items:flex-start}
+}
+
+/* ── Log activity ── */
+.log-item{display:flex;gap:.8rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.log-item:last-child{border:none}
+.log-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:var(--glass);border:1px solid var(--glass-b)}
+.log-text{font-size:12.5px;color:var(--t2);line-height:1.5}
+.log-time{font-size:11px;color:var(--t3);margin-top:2px}
+
+/* ── Quick action card ── */
+.qa-card{
+  background:var(--glass);border:1px solid var(--glass-b);
+  border-radius:var(--r3);padding:1.1rem;text-align:center;
+  cursor:pointer;transition:var(--tr);
+}
+.qa-card:hover{border-color:rgba(14,165,233,0.25);background:rgba(14,165,233,0.06);transform:translateY(-2px)}
+.qa-icon{font-size:26px;margin-bottom:.4rem}
+.qa-label{font-size:12px;font-weight:700}
+
+/* ── Toast ── */
+.toast-wrap{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:center}
+.toast{
+  background:var(--card2);border:1px solid var(--glass-b);
+  border-radius:100px;padding:10px 20px;
+  font-size:13px;font-weight:600;
+  backdrop-filter:blur(20px);
+  animation:toastIn .3s var(--ease),toastOut .3s var(--ease) 2.7s forwards;
+  white-space:nowrap;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(12px)}}
+.toast.success{border-color:rgba(34,197,94,0.3);color:#4ade80}
+.toast.error{border-color:rgba(239,68,68,0.3);color:#f87171}
+.toast.info{border-color:rgba(14,165,233,0.3);color:var(--blue)}
+</style>
+</head>
+<body>
+
+<!-- ── Toast container ── -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ================================================================
+     LOGIN SCREEN
+================================================================ -->
+<div class="screen active" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark">🌊</div>
+      <div class="brand-name">Ocean — لوحة التحكم</div>
+      <div class="brand-sub">مخصص للمديرين والموظفين فقط</div>
+    </div>
+    <div id="loginAlert"></div>
+    <div class="form-group">
+      <label class="form-label">اسم المستخدم / الهاتف</label>
+      <input type="text" class="form-control" id="loginUser" placeholder="اسم المستخدم" dir="ltr" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label class="form-label">كلمة المرور</label>
+      <input type="password" class="form-control" id="loginPass" placeholder="••••••••" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn btn-primary btn-full" style="padding:13px" onclick="doLogin()">دخول إلى لوحة التحكم ←</button>
+    <div class="text-center mt-2" style="font-size:11.5px;color:var(--t3)">
+      هذه الصفحة مخصصة لفريق Ocean فقط
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     DASHBOARD SCREEN
+================================================================ -->
+<div class="screen" id="dashScreen">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="flex items-c gap-2">
+      <div class="hamburger" onclick="toggleSidebar()" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="topbar-logo">
+        <div class="topbar-mark">🌊</div>
+        <div class="topbar-title">Ocean</div>
+      </div>
+      <span class="sync-badge offline" id="syncBadge" style="font-size:10.5px">⬤ غير متصل</span>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost btn-sm" onclick="syncAllData()" title="رفع البيانات لـ Sheets">🔄 رفع</button>
+      <button class="btn btn-primary btn-sm" onclick="pullFromSheets()" title="جلب البيانات من Sheets">⬇️ جلب</button>
+      <div class="user-pill" onclick="showPanel('settings')">
+        <div class="user-av" id="topAvatar" style="background:linear-gradient(135deg,var(--blue),var(--indigo))"></div>
+        <div class="user-info">
+          <div class="user-name" id="topName">—</div>
+          <div class="user-role" id="topRole">—</div>
+        </div>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="doLogout()">خروج</button>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="dash-body">
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+
+      <div class="nav-section">
+        <div class="nav-label">الرئيسية</div>
+        <div class="nav-item active" onclick="showPanel('overview')" id="nav-overview">
+          <span class="n-icon">📊</span> نظرة عامة
+        </div>
+        <div class="nav-item" onclick="showPanel('activity')" id="nav-activity">
+          <span class="n-icon">⚡</span> سجل النشاط
+        </div>
+      </div>
+
+      <div class="nav-section" id="navOrders">
+        <div class="nav-label">الطلبات</div>
+        <div class="nav-item" onclick="showPanel('orders')" id="nav-orders">
+          <span class="n-icon">📋</span> الطلبات
+          <span class="nav-badge" id="pendingBadge">0</span>
+        </div>
+        <div class="nav-item" onclick="showPanel('bookings')" id="nav-bookings">
+          <span class="n-icon">📅</span> الحجوزات
+        </div>
+      </div>
+
+      <div class="nav-section" id="navClients">
+        <div class="nav-label">العملاء</div>
+        <div class="nav-item" onclick="showPanel('clients')" id="nav-clients">
+          <span class="n-icon">👥</span> قائمة العملاء
+        </div>
+        <div class="nav-item" onclick="showPanel('reviews')" id="nav-reviews">
+          <span class="n-icon">⭐</span> التقييمات
+        </div>
+      </div>
+
+      <div class="nav-section" id="navAnalytics">
+        <div class="nav-label">التحليل</div>
+        <div class="nav-item" onclick="showPanel('analytics')" id="nav-analytics">
+          <span class="n-icon">📈</span> إحصائيات
+        </div>
+      </div>
+
+      <!-- Admin only sections -->
+      <div class="nav-section" id="navAdmin" style="display:none">
+        <div class="nav-label">الإدارة</div>
+        <div class="nav-item" onclick="showPanel('team')" id="nav-team">
+          <span class="n-icon">🏢</span> فريق العمل
+        </div>
+        <div class="nav-item" onclick="showPanel('pricing')" id="nav-pricing">
+          <span class="n-icon">💰</span> الأسعار والباقات
+        </div>
+        <div class="nav-item" onclick="showPanel('settings')" id="nav-settings">
+          <span class="n-icon">⚙️</span> الإعدادات
+        </div>
+        <div class="nav-item" onclick="showPanel('sheets')" id="nav-sheets">
+          <span class="n-icon">🔗</span> Google Sheets
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- Main content -->
+    <div class="main-content">
+
+      <!-- ── OVERVIEW ── -->
+      <div class="panel active" id="panel-overview">
+        <div class="page-hd">
+          <div>
+            <div class="page-hd-title">نظرة عامة 📊</div>
+            <div class="page-hd-sub" id="overviewDate"></div>
+          </div>
+          <div class="flex gap-1">
+            <button class="btn btn-ghost btn-sm" onclick="syncAllData()">🔄 تحديث</button>
+            <button class="btn btn-primary btn-sm" onclick="showAddOrderModal()">+ طلب جديد</button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <!-- Charts + Quick ── -->
+        <div class="flex gap-2 mb-3" style="flex-wrap:wrap">
+          <div class="glass-card f1" style="min-width:260px">
+            <div class="fw-7 fs-14 mb-3">📊 توزيع الطلبات بالخدمة</div>
+            <div id="svcChart"></div>
+          </div>
+          <div class="glass-card f1" style="min-width:220px">
+            <div class="fw-7 fs-14 mb-3">⚡ إجراءات سريعة</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+              <div class="qa-card" onclick="showPanel('orders')"><div class="qa-icon">📋</div><div class="qa-label">الطلبات</div></div>
+              <div class="qa-card" onclick="showPanel('bookings')"><div class="qa-icon">📅</div><div class="qa-label">الحجوزات</div></div>
+              <div class="qa-card" onclick="showPanel('clients')"><div class="qa-icon">👥</div><div class="qa-label">العملاء</div></div>
+              <div class="qa-card" onclick="exportCSV()"><div class="qa-icon">⬇️</div><div class="qa-label">تصدير CSV</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latest orders -->
+        <div class="glass-card">
+          <div class="flex items-c jc-sb mb-3">
+            <div class="fw-7 fs-14">📋 آخر الطلبات</div>
+            <button class="btn btn-ghost btn-sm" onclick="showPanel('orders')">عرض الكل</button>
+          </div>
+          <div id="latestOrders"></div>
+        </div>
+      </div>
+
+      <!-- ── ORDERS ── -->
+      <div class="panel" id="panel-orders">
+        <div class="page-hd">
+          <div><div class="page-hd-title">📋 الطلبات</div><div class="page-hd-sub">إدارة كل الطلبات الواردة</div></div>
+          <div class="flex gap-1">
+            <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇️ CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="showAddOrderModal()">+ إضافة</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="text" class="form-control fc" id="orderSearch" placeholder="🔍 بحث باسم أو رقم..." oninput="renderOrdersTable()">
+          <select class="form-control" style="width:140px;flex-shrink:0" id="orderStatusFilter" onchange="renderOrdersTable()">
+            <option value="">كل الحالات</option>
+            <option value="pending">قيد الانتظار</option>
+            <option value="inprogress">قيد التنفيذ</option>
+            <option value="done">مكتمل</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+          <select class="form-control" style="width:140px;flex-shrink:0" id="orderTypeFilter" onchange="renderOrdersTable()">
+            <option value="">كل الخدمات</option>
+            <option>جلسة تصوير</option><option>مونتاج فيديو</option><option>تصميم جرافيك</option>
+            <option>إعلانات ممولة</option><option>موشن جرافيك</option><option>هوية بصرية كاملة</option>
+            <option>تزويد متابعين</option><option>إدارة السوشيال</option>
+          </select>
+        </div>
+        <div class="tbl-wrap">
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th>#</th><th>الخدمة</th><th>العميل</th><th>التاريخ</th>
+                <th>الحالة</th><th>المسؤول</th><th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── BOOKINGS ── -->
+      <div class="panel" id="panel-bookings">
+        <div class="page-hd">
+          <div><div class="page-hd-title">📅 الحجوزات</div><div class="page-hd-sub">مواعيد جلسات التصوير</div></div>
+          <button class="btn btn-primary btn-sm" onclick="showAddBookingModal()">+ حجز جديد</button>
+        </div>
+        <div class="toolbar">
+          <input type="text" class="form-control fc" id="bookingSearch" placeholder="🔍 بحث..." oninput="renderBookingsTable()">
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>العميل</th><th>التاريخ</th><th>الوقت</th><th>المدة</th><th>التفاصيل</th><th>الإجراءات</th></tr></thead>
+            <tbody id="bookingsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── CLIENTS ── -->
+      <div class="panel" id="panel-clients">
+        <div class="page-hd">
+          <div><div class="page-hd-title">👥 العملاء</div><div class="page-hd-sub">العملاء المسجلين — الباسوردات محفوظة في Sheets</div></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost btn-sm" onclick="loadClientsPassFromSheets()" title="مزامنة الباسوردات">🔄</button>
+            <button class="btn btn-primary btn-sm" onclick="showAddClientModal()">+ عميل جديد</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="text" class="form-control fc" id="clientSearch" placeholder="🔍 بحث بالاسم أو الهاتف..." oninput="renderClientsTable()">
+          <select class="form-control" style="width:130px;flex-shrink:0" id="clientAreaFilter" onchange="renderClientsTable()">
+            <option value="">كل المناطق</option>
+            <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+            <option>المنصورة</option><option>طنطا</option><option>أسيوط</option>
+          </select>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>التخصص</th><th>المنطقة</th><th>الطلبات</th><th>باسورد</th><th>الإجراءات</th></tr></thead>
+            <tbody id="clientsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── REVIEWS ── -->
+      <div class="panel" id="panel-reviews">
+        <div class="page-hd">
+          <div><div class="page-hd-title">⭐ التقييمات</div><div class="page-hd-sub">آراء العملاء</div></div>
+        </div>
+        <div id="reviewsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem"></div>
+      </div>
+
+      <!-- ── ANALYTICS ── -->
+      <div class="panel" id="panel-analytics">
+        <div class="page-hd">
+          <div><div class="page-hd-title">📈 الإحصائيات</div><div class="page-hd-sub">تحليل شامل للأداء</div></div>
+        </div>
+        <div class="stats-grid" id="analyticsStats"></div>
+        <div class="flex gap-2 mb-3" style="flex-wrap:wrap">
+          <div class="glass-card f1" style="min-width:240px">
+            <div class="fw-7 fs-14 mb-3">📊 الطلبات حسب الخدمة</div>
+            <div id="analyticsChart1"></div>
+          </div>
+          <div class="glass-card f1" style="min-width:240px">
+            <div class="fw-7 fs-14 mb-3">🎯 توزيع الحالات</div>
+            <div id="analyticsChart2"></div>
+          </div>
+        </div>
+        <div class="flex gap-2" style="flex-wrap:wrap">
+          <div class="glass-card f1" style="min-width:240px">
+            <div class="fw-7 fs-14 mb-3">🏙️ العملاء حسب المنطقة</div>
+            <div id="analyticsChart3"></div>
+          </div>
+          <div class="glass-card f1" style="min-width:240px">
+            <div class="fw-7 fs-14 mb-3">💼 أكثر الخدمات طلباً</div>
+            <div id="analyticsTop" style="display:flex;flex-direction:column;gap:.7rem"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ACTIVITY LOG ── -->
+      <div class="panel" id="panel-activity">
+        <div class="page-hd">
+          <div><div class="page-hd-title">⚡ سجل النشاط</div><div class="page-hd-sub">كل العمليات المنفذة</div></div>
+          <button class="btn btn-danger btn-sm" onclick="clearLogs()">🗑️ مسح السجل</button>
+        </div>
+        <div class="glass-card">
+          <div id="activityLog"></div>
+        </div>
+      </div>
+
+      <!-- ── TEAM (Admin only) ── -->
+      <div class="panel" id="panel-team">
+        <div class="page-hd">
+          <div><div class="page-hd-title">🏢 فريق العمل</div><div class="page-hd-sub">المستخدمين والموظفين — الباسوردات محفوظة في Sheets</div></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost btn-sm" onclick="loadTeamFromSheets()" title="جلب من Sheets">🔄 مزامنة</button>
+            <button class="btn btn-primary btn-sm" onclick="showAddTeamModal()">+ إضافة عضو</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>#</th><th>الاسم</th><th>المستخدم</th><th>الدور</th><th>الصلاحيات</th><th>كلمة المرور</th><th>آخر دخول</th><th>الإجراءات</th></tr></thead>
+            <tbody id="teamTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PRICING (Admin) ── -->
+      <div class="panel" id="panel-pricing">
+        <div class="page-hd">
+          <div><div class="page-hd-title">💰 الأسعار والباقات</div><div class="page-hd-sub">كل تعديل بيتحفظ تلقائياً في Google Sheets ويظهر على الموقع فوراً</div></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-ghost btn-sm" onclick="loadPricingFromSheets()" title="جلب من Sheets">🔄 مزامنة</button>
+            <button class="btn btn-primary btn-sm" onclick="showAddPricingModal()">+ باقة جديدة</button>
+          </div>
+        </div>
+        <div id="pricingCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:1.5rem"></div>
+        <div class="glass-card" style="border:2px dashed rgba(255,255,255,0.08);text-align:center;padding:2rem;cursor:pointer" onclick="showAddPricingModal()">
+          <div style="font-size:28px;margin-bottom:8px">➕</div>
+          <div class="fw-7 fs-13 tc-2">أضف باقة جديدة</div>
+        </div>
+      </div>
+
+      <!-- ── SETTINGS (Admin only) ── -->
+      <div class="panel" id="panel-settings">
+        <div class="page-hd">
+          <div><div class="page-hd-title">⚙️ الإعدادات</div><div class="page-hd-sub">إعدادات النظام العامة</div></div>
+        </div>
+        <div class="flex gap-2" style="flex-wrap:wrap">
+          <div class="glass-card f1" style="min-width:280px">
+            <div class="fw-7 fs-14 mb-3">📞 بيانات التواصل</div>
+            <div class="form-group">
+              <label class="form-label">رقم الواتساب</label>
+              <input type="text" class="form-control" id="cfgWa" dir="ltr">
+            </div>
+            <div class="form-group">
+              <label class="form-label">اسم الشركة</label>
+              <input type="text" class="form-control" id="cfgName">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="saveConfig()">حفظ الإعدادات</button>
+          </div>
+          <div class="glass-card f1" style="min-width:280px">
+            <div class="fw-7 fs-14 mb-3">🔑 تغيير كلمة المرور</div>
+            <div class="form-group">
+              <label class="form-label">كلمة المرور الحالية</label>
+              <input type="password" class="form-control" id="curPass">
+            </div>
+            <div class="form-group">
+              <label class="form-label">كلمة المرور الجديدة</label>
+              <input type="password" class="form-control" id="newPass">
+            </div>
+            <div class="form-group">
+              <label class="form-label">تأكيد كلمة المرور</label>
+              <input type="password" class="form-control" id="confPass">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="changePassword()">تغيير كلمة المرور</button>
+            <div id="passAlert" class="mt-1"></div>
+          </div>
+        </div>
+        <div class="glass-card mt-2">
+          <div class="fw-7 fs-14 mb-1 tc-b">حسابي</div>
+          <div class="fs-13 tc-2" id="myAccountInfo"></div>
+        </div>
+      </div>
+
+      <!-- ── GOOGLE SHEETS (Admin only) ── -->
+      <div class="panel" id="panel-sheets">
+        <div class="page-hd">
+          <div><div class="page-hd-title">🔗 Google Sheets</div><div class="page-hd-sub">ربط البيانات بجوجل شيت</div></div>
+        </div>
+        <div class="flex gap-2" style="flex-wrap:wrap">
+          <div class="glass-card f1" style="min-width:280px">
+            <div class="fw-7 fs-14 mb-3">⚙️ إعداد الاتصال</div>
+            <div id="sheetsConnStatus" class="mb-2"></div>
+            <div class="form-group">
+              <label class="form-label">رابط Apps Script (Web App URL)</label>
+              <input type="text" class="form-control" id="sheetsUrl" dir="ltr" placeholder="https://script.google.com/macros/s/...">
+            </div>
+            <div class="flex gap-1">
+              <button class="btn btn-primary btn-sm" onclick="saveSheetsCfg()">حفظ الرابط</button>
+              <button class="btn btn-ghost btn-sm" onclick="testSheetsConn()">🔌 اختبار الاتصال</button>
+            </div>
+            <div id="sheetsTestResult" class="mt-2"></div>
+          </div>
+          <div class="glass-card f1" style="min-width:280px">
+            <div class="fw-7 fs-14 mb-3">📤 مزامنة البيانات</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button class="btn btn-ghost btn-sm" onclick="syncSingle('orders')">📋 رفع الطلبات إلى Sheets</button>
+              <button class="btn btn-ghost btn-sm" onclick="syncSingle('bookings')">📅 رفع الحجوزات إلى Sheets</button>
+              <button class="btn btn-ghost btn-sm" onclick="syncSingle('clients')">👥 رفع العملاء إلى Sheets</button>
+              <button class="btn btn-primary btn-sm" onclick="syncAllData()">🔄 مزامنة شاملة</button>
+              <div class="divider" style="margin:.5rem 0"></div>
+              <button class="btn btn-ghost btn-sm" onclick="pullFromSheets()">⬇️ جلب البيانات من Sheets</button>
+            </div>
+            <div id="syncResult" class="mt-2"></div>
+          </div>
+        </div>
+        <!-- Apps Script setup guide -->
+        <div class="glass-card mt-2">
+          <div class="fw-7 fs-14 mb-2 tc-b">📖 خطوات الإعداد</div>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div class="flex gap-2 items-c">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(14,165,233,0.15);border:1px solid rgba(14,165,233,0.3);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--blue);flex-shrink:0">1</div>
+              <div class="fs-13 tc-2">افتح <strong style="color:var(--t1)">Google Sheets</strong> جديدة وأنشئ 5 شيتات باسم: <code style="background:rgba(14,165,233,0.1);padding:2px 6px;border-radius:4px;color:var(--blue);font-size:12px">orders · bookings · clients · reviews · team</code></div>
+            </div>
+            <div class="flex gap-2 items-c">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(14,165,233,0.15);border:1px solid rgba(14,165,233,0.3);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--blue);flex-shrink:0">2</div>
+              <div class="fs-13 tc-2">من القائمة: <strong style="color:var(--t1)">Extensions → Apps Script</strong> — الصق الكود المرفق بالأسفل</div>
+            </div>
+            <div class="flex gap-2 items-c">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(14,165,233,0.15);border:1px solid rgba(14,165,233,0.3);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--blue);flex-shrink:0">3</div>
+              <div class="fs-13 tc-2"><strong style="color:var(--t1)">Deploy → New deployment → Web App</strong> — Execute as: <em>Me</em> — Access: <em>Anyone</em></div>
+            </div>
+            <div class="flex gap-2 items-c">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(14,165,233,0.15);border:1px solid rgba(14,165,233,0.3);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--blue);flex-shrink:0">4</div>
+              <div class="fs-13 tc-2">انسخ رابط الـ <strong style="color:var(--t1)">Web App URL</strong> والصقه في الحقل أعلاه</div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="fw-7 fs-13 mb-2">كود Apps Script (انسخه كاملاً):</div>
+            <pre style="background:rgba(0,0,0,0.4);border:1px solid var(--glass-b);border-radius:var(--r2);padding:1rem;font-size:11px;color:#7dd3fc;overflow-x:auto;white-space:pre-wrap;line-height:1.6;font-family:monospace" id="appsScriptCode"></pre>
+            <button class="btn btn-ghost btn-sm mt-2" onclick="copyScript()">📋 نسخ الكود</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end main-content -->
+  </div><!-- end dash-body -->
+</div><!-- end dashScreen -->
+
+<!-- ================================================================
+     MODALS
+================================================================ -->
+
+<!-- Add/Edit Order -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('orderModal')">✕</button>
+    <div class="modal-title" id="orderModalTitle">إضافة طلب جديد</div>
+    <div id="orderModalAlert"></div>
+    <input type="hidden" id="editOrderId">
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">نوع الخدمة *</label>
+        <select class="form-control" id="om_type">
+          <option value="">اختر</option>
+          <option>جلسة تصوير</option><option>مونتاج فيديو</option><option>تصميم جرافيك</option>
+          <option>إعلانات ممولة</option><option>موشن جرافيك</option><option>هوية بصرية كاملة</option>
+          <option>تزويد متابعين</option><option>إدارة السوشيال</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الحالة</label>
+        <select class="form-control" id="om_status">
+          <option value="pending">قيد الانتظار</option>
+          <option value="inprogress">قيد التنفيذ</option>
+          <option value="done">مكتمل</option>
+          <option value="cancelled">ملغي</option>
+        </select>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">اسم العميل *</label>
+        <input type="text" class="form-control" id="om_clientName" placeholder="الاسم الكامل">
+      </div>
+      <div class="form-group">
+        <label class="form-label">هاتف العميل *</label>
+        <input type="tel" class="form-control" id="om_clientPhone" placeholder="01XXXXXXXXX" dir="ltr">
+      </div>
+    </div>
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">التاريخ</label>
+        <input type="date" class="form-control" id="om_date" dir="ltr">
+      </div>
+      <div class="form-group">
+        <label class="form-label">المسؤول عن الطلب</label>
+        <select class="form-control" id="om_assignee"></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">التفاصيل</label>
+      <textarea class="form-control" id="om_details" rows="2" placeholder="تفاصيل الطلب..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ملاحظة داخلية</label>
+      <textarea class="form-control" id="om_note" rows="2" placeholder="ملاحظة للفريق فقط..."></textarea>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="saveOrder()">💾 حفظ الطلب</button>
+  </div>
+</div>
+
+<!-- Add Booking -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+    <div class="modal-title">إضافة حجز جديد 📅</div>
+    <div id="bookingModalAlert"></div>
+    <input type="hidden" id="editBookingId">
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">اسم العميل *</label>
+        <input type="text" class="form-control" id="bm_client">
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف *</label>
+        <input type="tel" class="form-control" id="bm_phone" dir="ltr">
+      </div>
+    </div>
+    <div class="g3">
+      <div class="form-group">
+        <label class="form-label">التاريخ *</label>
+        <input type="date" class="form-control" id="bm_date" dir="ltr">
+      </div>
+      <div class="form-group">
+        <label class="form-label">الوقت (ساعة)</label>
+        <select class="form-control" id="bm_time">
+          <option value="9">9 صباحاً</option><option value="10">10 صباحاً</option>
+          <option value="11">11 صباحاً</option><option value="12">12 ظهراً</option>
+          <option value="13">1 مساءً</option><option value="14">2 مساءً</option>
+          <option value="15">3 مساءً</option><option value="16">4 مساءً</option>
+          <option value="17">5 مساءً</option><option value="18">6 مساءً</option>
+          <option value="19">7 مساءً</option><option value="20">8 مساءً</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">المدة (ساعات)</label>
+        <select class="form-control" id="bm_dur">
+          <option value="1">1</option><option value="2">2</option>
+          <option value="3">3</option><option value="4">4</option><option value="5">5+</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">التفاصيل</label>
+      <textarea class="form-control" id="bm_details" rows="2" placeholder="تفاصيل الجلسة..."></textarea>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="saveBooking()">💾 حفظ الحجز</button>
+  </div>
+</div>
+
+<!-- Add Client -->
+<div class="modal-overlay" id="clientModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('clientModal')">✕</button>
+    <div class="modal-title" id="clientModalTitle">إضافة عميل جديد 👤</div>
+    <div id="clientModalAlert"></div>
+    <input type="hidden" id="editClientId">
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">الاسم الكامل *</label>
+        <input type="text" class="form-control" id="cm_name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف *</label>
+        <input type="tel" class="form-control" id="cm_phone" dir="ltr">
+      </div>
+    </div>
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">رقم الواتساب</label>
+        <input type="tel" class="form-control" id="cm_wa" dir="ltr">
+      </div>
+      <div class="form-group">
+        <label class="form-label">التخصص</label>
+        <select class="form-control" id="cm_specialty">
+          <option value="">اختر</option>
+          <option>تجارة إلكترونية</option><option>مطعم / كافيه</option>
+          <option>عيادة / صحة</option><option>عقارات</option>
+          <option>ملابس / فاشن</option><option>خدمات عامة</option><option>أخرى</option>
+        </select>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">المنطقة</label>
+        <select class="form-control" id="cm_area">
+          <option value="">اختر</option>
+          <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+          <option>المنصورة</option><option>طنطا</option><option>أسيوط</option><option>أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ملاحظات</label>
+        <input type="text" class="form-control" id="cm_notes" placeholder="...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">🔒 كلمة مرور العميل (اتركها فارغة للإبقاء على الحالية)</label>
+      <input type="password" class="form-control" id="cm_pass" placeholder="كلمة مرور جديدة أو اتركها فارغة" dir="ltr">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="saveClient()">💾 حفظ العميل</button>
+  </div>
+</div>
+
+<!-- Add Team Member -->
+<div class="modal-overlay" id="teamModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('teamModal')">✕</button>
+    <div class="modal-title" id="teamModalTitle">إضافة عضو فريق 🏢</div>
+    <div id="teamModalAlert"></div>
+    <input type="hidden" id="editTeamId">
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">الاسم الكامل *</label>
+        <input type="text" class="form-control" id="tm_name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">اسم المستخدم *</label>
+        <input type="text" class="form-control" id="tm_user" dir="ltr">
+      </div>
+    </div>
+    <div class="g2">
+      <div class="form-group">
+        <label class="form-label">كلمة المرور *</label>
+        <input type="password" class="form-control" id="tm_pass">
+      </div>
+      <div class="form-group">
+        <label class="form-label">الدور *</label>
+        <select class="form-control" id="tm_role">
+          <option value="employee">موظف</option>
+          <option value="manager">مدير</option>
+          <option value="admin">أدمن</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">الصلاحيات</label>
+      <div class="perm-grid" id="permGrid"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ملاحظة</label>
+      <input type="text" class="form-control" id="tm_note" placeholder="دور وصفي...">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="saveTeamMember()">💾 حفظ العضو</button>
+  </div>
+</div>
+
+<!-- Order Details -->
+<div class="modal-overlay" id="orderDetailModal">
+  <div class="modal" style="max-width:560px">
+    <button class="modal-close" onclick="closeModal('orderDetailModal')">✕</button>
+    <div class="modal-title">تفاصيل الطلب</div>
+    <div id="orderDetailContent"></div>
+  </div>
+</div>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+/* ============================================================
+   APPS SCRIPT CODE (shown in UI for copy)
+============================================================ */
+const APPS_SCRIPT = `function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    if (data.action === 'ping') {
+      return ok({status:'connected'});
+    }
+
+    if (data.action === 'append') {
+      const sheet = ss.getSheetByName(data.sheet);
+      if (!sheet) return ok({error:'Sheet not found: '+data.sheet});
+      const ts = new Date().toLocaleString('ar-EG');
+      sheet.appendRow([...data.row, ts]);
+      return ok({inserted:true});
+    }
+
+    if (data.action === 'read') {
+      const sheet = ss.getSheetByName(data.sheet);
+      if (!sheet) return ok({rows:[]});
+      const rows = sheet.getDataRange().getValues().slice(1);
+      return ok({rows});
+    }
+
+    if (data.action === 'update') {
+      const sheet = ss.getSheetByName(data.sheet);
+      if (!sheet) return ok({error:'Sheet not found'});
+      const rows = sheet.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === String(data.id)) {
+          const colMap = {status:5, note:9, assignee:10, inprogress:5};
+          const col = data.col !== undefined ? data.col : (colMap[data.field] || 5);
+          sheet.getRange(i+1, col).setValue(data.val);
+          return ok({updated:true});
+        }
+      }
+      return ok({notFound:true});
+    }
+
+    if (data.action === 'delete') {
+      const sheet = ss.getSheetByName(data.sheet);
+      if (!sheet) return ok({error:'Sheet not found'});
+      const rows = sheet.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === String(data.id)) {
+          sheet.deleteRow(i+1);
+          return ok({deleted:true});
+        }
+      }
+      return ok({notFound:true});
+    }
+
+    if (data.action === 'bulkAppend') {
+      const sheet = ss.getSheetByName(data.sheet);
+      if (!sheet) return ok({error:'Sheet not found'});
+      // Clear existing data (keep header)
+      const lastRow = sheet.getLastRow();
+      if (lastRow > 1) sheet.deleteRows(2, lastRow - 1);
+      const ts = new Date().toLocaleString('ar-EG');
+      data.rows.forEach(row => sheet.appendRow([...row, ts]));
+      return ok({inserted: data.rows.length});
+    }
+
+    return ok({error:'unknown action'});
+  } catch(err) {
+    return ok({error: err.message});
+  }
+}
+
+function ok(data) {
+  return ContentService
+    .createTextOutput(JSON.stringify({ok:true,...data}))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+/* ============================================================
+   PERMISSIONS DEFINITION
+============================================================ */
+const ALL_PERMS = [
+  {key:'view_orders',   label:'عرض الطلبات'},
+  {key:'edit_orders',   label:'تعديل الطلبات'},
+  {key:'delete_orders', label:'حذف الطلبات'},
+  {key:'view_clients',  label:'عرض العملاء'},
+  {key:'edit_clients',  label:'تعديل العملاء'},
+  {key:'view_bookings', label:'عرض الحجوزات'},
+  {key:'edit_bookings', label:'تعديل الحجوزات'},
+  {key:'view_analytics',label:'عرض الإحصائيات'},
+  {key:'manage_team',   label:'إدارة الفريق'},
+  {key:'manage_settings',label:'إعدادات النظام'},
+];
+
+const ROLE_DEFAULT_PERMS = {
+  admin:    ALL_PERMS.map(p=>p.key),
+  manager:  ['view_orders','edit_orders','view_clients','edit_clients','view_bookings','edit_bookings','view_analytics'],
+  employee: ['view_orders','edit_orders','view_bookings','view_clients'],
+};
+
+/* ============================================================
+   STATE
+============================================================ */
+let currentStaff = null;  // logged-in staff member
+let selectedPerms = [];   // for perm modal
+
+/* ============================================================
+   DATA (localStorage + Sheets)
+============================================================ */
+function loadData() {
+  try {
+    return JSON.parse(localStorage.getItem('ocean_dash_data') || '{}');
+  } catch { return {}; }
+}
+function saveLocal() {
+  localStorage.setItem('ocean_dash_data', JSON.stringify({
+    TEAM, ORDERS, BOOKINGS, CLIENTS, REVIEWS, CONFIG, LOGS
+  }));
+}
+
+let raw = loadData();
+
+let CONFIG = raw.CONFIG || {
+  sheetsUrl: 'https://script.google.com/macros/s/AKfycbyzw9cwmf7WPTd0fbhLQohxq9Ppw8ozMGLNsnYHLlQRjoMbwWGB8Tpj0ib8HYJ9nnvh/exec',
+  useSheets: true,
+  waNumber: '201099999999',
+  companyName: 'Ocean',
+};
+
+let TEAM = raw.TEAM || [
+  {
+    id:'staff_admin', name:'Ocean Admin', user:'admin',
+    pass:'Admin@2025', role:'admin',
+    perms: ROLE_DEFAULT_PERMS.admin,
+    note:'حساب الأدمن الرئيسي', lastLogin:'—'
+  },
+];
+
+let ORDERS   = raw.ORDERS   || [];
+let BOOKINGS = raw.BOOKINGS || [];
+let CLIENTS  = raw.CLIENTS  || [];
+let REVIEWS  = raw.REVIEWS  || [
+  {id:'rv1',name:'محمد السيد',role:'صاحب مطعم',area:'المنصورة',rating:5,text:'خدمة ممتازة وسرعة في التنفيذ. المونتاج احترافي جداً.',avatar:'م'},
+  {id:'rv2',name:'نورا حسن',role:'مصممة أزياء',area:'القاهرة',rating:5,text:'الهوية البصرية عبّرت تماماً عن برندي. فريق مبدع.',avatar:'ن'},
+  {id:'rv3',name:'كريم عادل',role:'صاحب كافيه',area:'الجيزة',rating:5,text:'الصور جابت تفاعل أكتر على الإنستجرام.',avatar:'ك'},
+];
+let LOGS = raw.LOGS || [];
+
+/* ============================================================
+   SHEETS API
+============================================================ */
+async function sheetsAPI(action, data={}) {
+  if(!CONFIG.useSheets || !CONFIG.sheetsUrl) return null;
+  setSyncBadge('syncing','جاري المزامنة...');
+  try {
+    const res = await fetch(CONFIG.sheetsUrl, {
+      method:'POST',
+      body: JSON.stringify({action,...data}),
+    });
+    const json = await res.json();
+    setSyncBadge('ok','⬤ متصل بـ Sheets');
+    return json;
+  } catch(e) {
+    setSyncBadge('error','⬤ فشل الاتصال');
+    return null;
+  }
+}
+
+async function pushToSheets(sheet, rows) {
+  if(!rows.length) return;
+  return sheetsAPI('bulkAppend', {sheet, rows});
+}
+
+async function syncSingle(sheet) {
+  let rows = [];
+  if(sheet==='orders')   rows = ORDERS.map(o=>[o.id,o.type,o.date,o.time||'',o.status,o.clientName||'',o.clientPhone||'',o.details||'',o.note||'',o.assignee||'']);
+  if(sheet==='bookings') rows = BOOKINGS.map(b=>[b.id,b.client,b.phone,b.date,b.time,b.duration,b.details||'']);
+  if(sheet==='clients')  rows = CLIENTS.map(c=>[c.id,c.name,c.phone,c.wa||'',c.specialty||'',c.area||'',c.notes||'',c.pass||'']);
+  const r = await pushToSheets(sheet, rows);
+  const msg = r ? `✅ تم رفع ${rows.length} سجل إلى شيت "${sheet}"` : '❌ فشل الرفع — تحقق من الاتصال';
+  showAlert('syncResult', r?'success':'error', msg);
+  showToast(msg, r?'success':'error');
+}
+
+async function syncAllData() {
+  if(!CONFIG.useSheets) { showToast('⚠️ فعّل اتصال Sheets أولاً من الإعدادات','error'); return; }
+  showToast('🔄 جاري المزامنة...','info');
+  setSyncBadge('syncing','جاري المزامنة...');
+  // طلب واحد يرفع كل الشيتات دفعة واحدة (أسرع بـ 3x)
+  const payload = {
+    orders:   ORDERS.map(o=>[o.id,o.type,o.date,o.time||'',o.status,o.clientName||'',o.clientPhone||'',o.details||'',o.note||'',o.assignee||'']),
+    bookings: BOOKINGS.map(b=>[b.id,b.client,b.phone,b.date,b.time,b.duration,b.details||'']),
+    clients:  CLIENTS.map(c=>[c.id,c.name,c.phone,c.wa||'',c.specialty||'',c.area||'',c.notes||'',c.pass||'']),
+    team:     TEAM.map(s=>[s.id,s.name,s.user,s.pass||'',s.role||'employee',(s.perms||[]).join(' | '),s.note||'',s.lastLogin||'—']),
+    reviews:  REVIEWS.map(r=>[r.id,r.name,r.role||'',r.area||'',r.rating||5,r.text||'']),
+  };
+  const res = await sheetsAPI('bulkAppendAll', payload);
+  if(res) {
+    setSyncBadge('ok','⬤ متصل بـ Sheets');
+    logAction('sync','مزامنة شاملة مع Google Sheets');
+    showToast(`✅ تمت المزامنة — ${res.inserted||0} سجل`,'success');
+    showAlert('syncResult','success',`✅ تم رفع ${res.inserted||0} سجل إلى Google Sheets`);
+  } else {
+    setSyncBadge('error','⬤ فشل الاتصال');
+    showToast('❌ فشلت المزامنة','error');
+  }
+}
+
+async function pullFromSheets() {
+  if(!CONFIG.useSheets) { showAlert('syncResult','error','فعّل الاتصال أولاً'); return; }
+  showToast('⬇️ جاري جلب البيانات...','info');
+  setSyncBadge('syncing','جاري المزامنة...');
+  try {
+    // جرّب readAll أول (v4.0) — لو فشل ارجع للطريقة القديمة
+    let ordersRows=[], bookingsRows=[], clientsRows=[], reviewsRows=[];
+
+    const res = await fetch(CONFIG.sheetsUrl, {
+      method:'POST',
+      body: JSON.stringify({action:'readAll'}),
+    });
+    const json = await res.json();
+
+    if(json.ok && (json.orders !== undefined || json.bookings !== undefined || json.clients !== undefined)) {
+      // v4.0 — readAll يرجع البيانات مباشرة
+      ordersRows   = json.orders   || [];
+      bookingsRows = json.bookings || [];
+      clientsRows  = json.clients  || [];
+      reviewsRows  = json.reviews  || [];
+    } else {
+      // fallback — Apps Script قديم: اجلب كل شيت على حدة
+      showToast('⬇️ جاري جلب البيانات (وضع متوافق)...','info');
+      const [oRes, bRes, cRes] = await Promise.all([
+        fetch(CONFIG.sheetsUrl,{method:'POST',body:JSON.stringify({action:'read',sheet:'orders'})}).then(r=>r.json()),
+        fetch(CONFIG.sheetsUrl,{method:'POST',body:JSON.stringify({action:'read',sheet:'bookings'})}).then(r=>r.json()),
+        fetch(CONFIG.sheetsUrl,{method:'POST',body:JSON.stringify({action:'read',sheet:'clients'})}).then(r=>r.json()),
+      ]);
+      ordersRows   = oRes?.rows   || [];
+      bookingsRows = bRes?.rows   || [];
+      clientsRows  = cRes?.rows   || [];
+    }
+
+    // helpers: تطبيع التاريخ والوقت القادمَين من Sheets (ISO أو string)
+    function _normDate(v){
+      if(!v) return '';
+      const s=String(v);
+      return s.includes('T')?s.split('T')[0]:s;
+    }
+    function _normTime(v){
+      if(v===null||v===undefined||v==='') return '';
+      const s=String(v);
+      if(s.includes('T')){ const d=new Date(s); return isNaN(d)?s:String(d.getHours()); }
+      if(s.includes(':')) return s.split(':')[0];
+      return s;
+    }
+
+    // تحويل الصفوف لـ objects
+    if(ordersRows.length)   ORDERS   = ordersRows.map(r=>({
+      id:r[0], type:r[1], date:_normDate(r[2]), time:r[3], status:r[4]||'جديد',
+      clientName:r[5], clientPhone:r[6], details:r[7], note:r[8], assignee:r[9]
+    }));
+    if(bookingsRows.length) BOOKINGS = bookingsRows.map(r=>({
+      id:r[0], client:r[1], phone:r[2], date:_normDate(r[3]), time:_normTime(r[4]), duration:r[5], details:r[6]
+    }));
+    if(clientsRows.length)  CLIENTS  = clientsRows.map(r=>({
+      id:r[0], name:r[1], phone:r[2], wa:r[3], specialty:r[4], area:r[5], notes:r[6], pass:r[7]||''
+    }));
+    if(reviewsRows.length)  REVIEWS  = reviewsRows.map(r=>({
+      id:r[0], name:r[1], role:r[2]||'', area:r[3]||'', rating:Number(r[4])||5,
+      text:r[5]||'', avatar:(r[1]||'?')[0]
+    }));
+
+    saveLocal();
+    renderAll();
+    setSyncBadge('ok','⬤ متصل بـ Sheets');
+    showToast(`✅ تم جلب: ${ORDERS.length} طلب · ${BOOKINGS.length} حجز · ${CLIENTS.length} عميل`,'success');
+    showAlert('syncResult','success',`✅ تم جلب: ${ORDERS.length} طلب · ${BOOKINGS.length} حجز · ${CLIENTS.length} عميل · ${REVIEWS.length} تقييم`);
+
+  } catch(e) {
+    setSyncBadge('error','⬤ فشل الاتصال');
+    showToast('❌ فشل جلب البيانات: '+e.message,'error');
+    showAlert('syncResult','error','❌ فشل الاتصال: '+e.message);
+  }
+}
+
+async function testSheetsConn() {
+  const url = qs('sheetsUrl').value.trim();
+  if(!url){ showAlert('sheetsTestResult','error','أدخل الرابط أولاً'); return; }
+  showAlert('sheetsTestResult','info','جاري الاختبار...');
+  try {
+    const res = await fetch(url,{method:'POST',body:JSON.stringify({action:'ping'})});
+    const json = await res.json();
+    if(json.ok) {
+      showAlert('sheetsTestResult','success','✅ الاتصال ناجح — Google Sheets متصل');
+      CONFIG.sheetsUrl = url;
+      CONFIG.useSheets = true;
+      saveLocal();
+      setSyncBadge('ok','⬤ متصل بـ Sheets');
+    } else showAlert('sheetsTestResult','error','⚠️ الخادم رد لكن بخطأ: '+JSON.stringify(json));
+  } catch(e) {
+    showAlert('sheetsTestResult','error','❌ فشل الاتصال: '+e.message);
+  }
+}
+
+/* ============================================================
+   AUTH
+============================================================ */
+function doLogin() {
+  const user = qs('loginUser').value.trim();
+  const pass = qs('loginPass').value;
+  if(!user||!pass){ showAlert('loginAlert','error','أدخل بيانات الدخول'); return; }
+  const staff = TEAM.find(s=>s.user===user && s.pass===pass);
+  if(!staff){ showAlert('loginAlert','error','بيانات خاطئة أو الحساب غير موجود'); return; }
+  currentStaff = staff;
+  staff.lastLogin = new Date().toLocaleString('ar-EG');
+  saveLocal();
+  initDashboard();
+}
+
+function doLogout() {
+  currentStaff = null;
+  if(_dashSyncInterval){ clearInterval(_dashSyncInterval); _dashSyncInterval=null; }
+  qs('loginUser').value='';
+  qs('loginPass').value='';
+  qs('loginAlert').innerHTML='';
+  switchScreen('loginScreen');
+}
+
+/* ============================================================
+   INIT DASHBOARD
+============================================================ */
+function initDashboard() {
+  switchScreen('dashScreen');
+  // Topbar
+  qs('topName').textContent = currentStaff.name.split(' ')[0];
+  qs('topRole').textContent = roleLabel(currentStaff.role);
+  qs('topAvatar').textContent = currentStaff.name[0];
+  qs('topAvatar').style.background = currentStaff.role==='admin'
+    ? 'linear-gradient(135deg,#F43F5E,#8B5CF6)'
+    : currentStaff.role==='manager'
+    ? 'linear-gradient(135deg,#6366F1,#8B5CF6)'
+    : 'linear-gradient(135deg,#0EA5E9,#38BDF8)';
+
+  // Show/hide admin nav sections
+  const isAdmin = currentStaff.role==='admin';
+  const isMgr   = currentStaff.role==='manager' || isAdmin;
+  qs('navAdmin').style.display = isAdmin ? '' : 'none';
+
+  // Sheets badge
+  setSyncBadge(CONFIG.useSheets?'ok':'offline', CONFIG.useSheets?'⬤ متصل بـ Sheets':'⬤ غير متصل');
+
+  // Populate settings
+  qs('cfgWa').value   = CONFIG.waNumber    || '';
+  qs('cfgName').value = CONFIG.companyName || '';
+  qs('sheetsUrl').value = CONFIG.sheetsUrl || '';
+  qs('appsScriptCode').textContent = APPS_SCRIPT;
+
+  // Today date
+  qs('overviewDate').textContent = new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  // My account info
+  qs('myAccountInfo').innerHTML = `اسم المستخدم: <strong style="color:var(--blue)">${currentStaff.user}</strong> · الدور: <strong>${roleLabel(currentStaff.role)}</strong>`;
+
+  renderAll();
+  showPanel('overview');
+  logAction('login',`دخل ${currentStaff.name} إلى لوحة التحكم`);
+
+  // جلب البيانات فوراً من Sheets عند الدخول
+  if(CONFIG.useSheets && CONFIG.sheetsUrl) {
+    setTimeout(()=> pullFromSheets(), 800);
+  }
+
+  // بدء المزامنة التلقائية مع Sheets
+  startDashboardAutoSync();
+}
+
+/* ============================================================
+   AUTO SYNC — DASHBOARD
+============================================================ */
+let _dashSyncInterval = null;
+let _dashLastSync     = null;
+
+function startDashboardAutoSync() {
+  if(_dashSyncInterval) clearInterval(_dashSyncInterval);
+  if(!CONFIG.useSheets) return;
+  // مزامنة أولية
+  dashPollAndSync();
+  // كل 30 ثانية
+  _dashSyncInterval = setInterval(dashPollAndSync, 30000);
+}
+
+async function dashPollAndSync() {
+  if(!CONFIG.useSheets || !CONFIG.sheetsUrl) return;
+  try {
+    // استخدم POST للـ poll (أكثر توافقاً من GET)
+    const res  = await fetch(CONFIG.sheetsUrl, {
+      method: 'POST',
+      body: JSON.stringify({action: 'poll', since: _dashLastSync || ''}),
+    });
+    const json = await res.json();
+    if(json.ok && json.hasNew) {
+      await pullFromSheets();
+      _dashLastSync = json.lastUpdated || new Date().toISOString();
+      showToast('⚡ تم تحديث البيانات تلقائياً','info');
+    } else if(json.ok && !json.hasNew) {
+      // لا يوجد جديد — لا تفعل شيئاً
+    } else {
+      // لو Apps Script لا يدعم poll، اجلب البيانات مباشرة كل دورة
+      await pullFromSheets();
+    }
+  } catch(e) {}
+}
+
+function renderAll() {
+  renderStats();
+  renderLatestOrders();
+  renderOrdersTable();
+  renderBookingsTable();
+  renderClientsTable();
+  renderTeam();
+  renderReviews();
+  renderAnalytics();
+  renderActivityLog();
+  updatePendingBadge();
+  renderSvcChart();
+}
+
+/* ============================================================
+   STATS
+============================================================ */
+function renderStats() {
+  const total   = ORDERS.length;
+  const pending = ORDERS.filter(o=>o.status==='pending').length;
+  const done    = ORDERS.filter(o=>o.status==='done').length;
+  const inprog  = ORDERS.filter(o=>o.status==='inprogress').length;
+  const todayStr = new Date().toISOString().split('T')[0];
+  const todayOrders = ORDERS.filter(o=>o.date===todayStr).length;
+
+  const statsHtml = `
+    <div class="stat-card s-blue"><div class="stat-val">${total}</div><div class="stat-lbl">إجمالي الطلبات</div><div class="stat-delta">📋 شامل كل الخدمات</div></div>
+    <div class="stat-card s-amber"><div class="stat-val">${pending}</div><div class="stat-lbl">قيد الانتظار</div>${pending?`<div class="stat-delta neg">⚠️ تحتاج متابعة</div>`:''}</div>
+    <div class="stat-card s-purple"><div class="stat-val">${inprog}</div><div class="stat-lbl">قيد التنفيذ</div></div>
+    <div class="stat-card s-green"><div class="stat-val">${done}</div><div class="stat-lbl">مكتملة</div>${total?`<div class="stat-delta">↑ ${Math.round(done/total*100)}% نسبة الإنجاز</div>`:''}</div>
+    <div class="stat-card s-rose"><div class="stat-val">${CLIENTS.length}</div><div class="stat-lbl">العملاء المسجلون</div><div class="stat-delta">📅 ${todayOrders} طلب اليوم</div></div>
+  `;
+  qs('statsGrid').innerHTML = statsHtml;
+
+  // Analytics stats
+  const cancelled = ORDERS.filter(o=>o.status==='cancelled').length;
+  const avgPerDay = total ? (total/30).toFixed(1) : 0;
+  const topSvc = getTopService();
+  qs('analyticsStats').innerHTML = `
+    <div class="stat-card s-blue"><div class="stat-val">${total}</div><div class="stat-lbl">إجمالي الطلبات</div></div>
+    <div class="stat-card s-green"><div class="stat-val">${Math.round(done/(total||1)*100)}%</div><div class="stat-lbl">معدل الإنجاز</div></div>
+    <div class="stat-card s-amber"><div class="stat-val">${avgPerDay}</div><div class="stat-lbl">طلبات / يوم</div></div>
+    <div class="stat-card s-rose"><div class="stat-val">${cancelled}</div><div class="stat-lbl">ملغي</div></div>
+  `;
+}
+
+function getTopService() {
+  const m={};
+  ORDERS.forEach(o=>m[o.type]=(m[o.type]||0)+1);
+  const e=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+  return e[0]?e[0][0]:'—';
+}
+
+/* ============================================================
+   SERVICE CHART
+============================================================ */
+function renderSvcChart() {
+  const m={};
+  ORDERS.forEach(o=>m[o.type]=(m[o.type]||0)+1);
+  const sorted=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const max=sorted[0]?sorted[0][1]:1;
+  const html=sorted.length?sorted.map(([k,v])=>`
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">${k}</div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${(v/max*100).toFixed(0)}%"></div></div>
+      <div class="chart-bar-val">${v}</div>
+    </div>
+  `).join(''):'<div class="empty-text fs-13">لا توجد طلبات بعد</div>';
+  if(qs('svcChart')) qs('svcChart').innerHTML=html;
+  if(qs('analyticsChart1')) qs('analyticsChart1').innerHTML=html;
+}
+
+/* ============================================================
+   ANALYTICS
+============================================================ */
+function renderAnalytics() {
+  renderStats();
+  renderSvcChart();
+  // Status pie
+  const statuses = [
+    {label:'قيد الانتظار',val:ORDERS.filter(o=>o.status==='pending').length,color:'#fbbf24'},
+    {label:'قيد التنفيذ', val:ORDERS.filter(o=>o.status==='inprogress').length,color:'#818cf8'},
+    {label:'مكتمل',       val:ORDERS.filter(o=>o.status==='done').length,color:'#4ade80'},
+    {label:'ملغي',        val:ORDERS.filter(o=>o.status==='cancelled').length,color:'#f87171'},
+  ];
+  const mx=Math.max(...statuses.map(s=>s.val),1);
+  if(qs('analyticsChart2')) qs('analyticsChart2').innerHTML=statuses.map(s=>`
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">${s.label}</div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${(s.val/mx*100).toFixed(0)}%;background:${s.color}"></div></div>
+      <div class="chart-bar-val" style="color:${s.color}">${s.val}</div>
+    </div>
+  `).join('');
+  // Area chart
+  const areaMap={};
+  CLIENTS.forEach(c=>areaMap[c.area]=(areaMap[c.area]||0)+1);
+  const areaSorted=Object.entries(areaMap).sort((a,b)=>b[1]-a[1]);
+  const amx=areaSorted[0]?areaSorted[0][1]:1;
+  if(qs('analyticsChart3')) qs('analyticsChart3').innerHTML=areaSorted.length?areaSorted.map(([k,v])=>`
+    <div class="chart-bar-row">
+      <div class="chart-bar-label">${k||'غير محدد'}</div>
+      <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${(v/amx*100).toFixed(0)}%;background:linear-gradient(90deg,#6366F1,#8B5CF6)"></div></div>
+      <div class="chart-bar-val" style="color:#a78bfa">${v}</div>
+    </div>
+  `).join(''):'<div class="empty-text fs-13">لا يوجد عملاء بعد</div>';
+  // Top services
+  const m={};
+  ORDERS.forEach(o=>m[o.type]=(m[o.type]||0)+1);
+  const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const totalOrd=ORDERS.length||1;
+  if(qs('analyticsTop')) qs('analyticsTop').innerHTML=top.length?top.map(([k,v],i)=>`
+    <div class="flex items-c jc-sb" style="padding:.5rem .8rem;border-radius:var(--r1);background:var(--glass);border:1px solid var(--glass-b)">
+      <div class="flex items-c gap-1">
+        <span style="font-size:16px;font-weight:900;color:var(--blue);min-width:20px">${i+1}</span>
+        <span class="fs-13">${k}</span>
+      </div>
+      <div class="flex items-c gap-1">
+        <span class="badge b-blue">${v}</span>
+        <span class="fs-11 tc-3">${Math.round(v/totalOrd*100)}%</span>
+      </div>
+    </div>
+  `).join(''):'<div class="empty-text fs-13">لا توجد طلبات</div>';
+}
+
+/* ============================================================
+   LATEST ORDERS (overview)
+============================================================ */
+function renderLatestOrders() {
+  const latest = [...ORDERS].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
+  const statusMap = {
+    pending:   ['قيد الانتظار','b-amber'],
+    inprogress:['قيد التنفيذ','b-purple'],
+    done:      ['مكتمل','b-green'],
+    cancelled: ['ملغي','b-red'],
+  };
+  qs('latestOrders').innerHTML = latest.length ? `
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>الخدمة</th><th>العميل</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+      <tbody>
+        ${latest.map(o=>{
+          const[st,bc]=statusMap[o.status]||['—','b-blue'];
+          return `<tr>
+            <td class="fs-12 tc-3">${o.id}</td>
+            <td class="fw-7">${o.type}</td>
+            <td>${o.clientName||'—'}</td>
+            <td class="fs-12 tc-3">${_fmtDate(o.date)}</td>
+            <td><span class="badge ${bc}">${st}</span></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table></div>
+  ` : '<div class="empty"><div class="empty-icon">📭</div><div class="empty-text">لا توجد طلبات بعد</div></div>';
+}
+
+/* ============================================================
+   ORDERS TABLE
+============================================================ */
+function renderOrdersTable() {
+  const search = (qs('orderSearch')?.value||'').toLowerCase();
+  const stFilter = qs('orderStatusFilter')?.value||'';
+  const tpFilter = qs('orderTypeFilter')?.value||'';
+  const statusMap = {
+    pending:   ['قيد الانتظار','b-amber'],
+    inprogress:['قيد التنفيذ','b-purple'],
+    done:      ['مكتمل','b-green'],
+    cancelled: ['ملغي','b-red'],
+  };
+  let data = [...ORDERS].filter(o=>{
+    if(stFilter && o.status!==stFilter) return false;
+    if(tpFilter && o.type!==tpFilter)   return false;
+    if(search && !((o.id||'').toLowerCase().includes(search)||(o.type||'').toLowerCase().includes(search)||(o.clientName||'').toLowerCase().includes(search)||(o.clientPhone||'').includes(search))) return false;
+    return true;
+  }).sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+  const canEdit = hasPerm('edit_orders');
+  const canDel  = hasPerm('delete_orders');
+
+  qs('ordersTbody').innerHTML = data.length ? data.map(o=>{
+    const[st,bc]=statusMap[o.status]||['—','b-blue'];
+    const isPending=o.status==='pending';
+    return `<tr style="cursor:pointer" onclick="showOrderDetail('${o.id}')">
+      <td class="fs-11 tc-3">${o.id}</td>
+      <td class="fw-7">${o.type}</td>
+      <td><div>${o.clientName||'—'}</div><div class="fs-11 tc-3">${o.clientPhone||''}</div></td>
+      <td class="fs-12">${_fmtDate(o.date)}</td>
+      <td><span class="badge ${bc}">${st}</span></td>
+      <td class="fs-12 tc-2">${o.assignee||'—'}</td>
+      <td onclick="event.stopPropagation()">
+        <div class="td-actions">
+          ${canEdit?`
+          <button class="btn btn-success btn-xs" onclick="event.stopPropagation();setOrderStatus('${o.id}','done')" title="قبول / مكتمل">✓ قبول</button>
+          <button class="btn btn-danger btn-xs" onclick="event.stopPropagation();setOrderStatus('${o.id}','cancelled')" title="رفض">✗ رفض</button>
+          <button class="btn btn-amber btn-xs" onclick="event.stopPropagation();editOrder('${o.id}')">✏️</button>`:''}
+          ${canDel?`<button class="btn btn-danger btn-xs" onclick="event.stopPropagation();deleteOrder('${o.id}')">🗑️</button>`:''}
+          <a href="https://wa.me/2${o.clientPhone||''}" target="_blank" onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs">💬</button></a>
+        </div>
+      </td>
+    </tr>`;
+  }).join('')
+  : `<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--t3)">لا توجد طلبات</td></tr>`;
+  updatePendingBadge();
+}
+
+function updatePendingBadge() {
+  const n = ORDERS.filter(o=>o.status==='pending').length;
+  const el = qs('pendingBadge');
+  if(el){ el.textContent=n; el.style.display=n?'':'none'; }
+}
+
+function showOrderDetail(id) {
+  const o = ORDERS.find(x=>x.id===id);
+  if(!o) return;
+  const statusMap = {pending:'قيد الانتظار',inprogress:'قيد التنفيذ',done:'مكتمل',cancelled:'ملغي'};
+  const bc        = {pending:'b-amber',inprogress:'b-purple',done:'b-green',cancelled:'b-red'};
+  const canEdit   = hasPerm('edit_orders');
+  qs('orderDetailContent').innerHTML = `
+    <div class="flex items-c jc-sb mb-3">
+      <span class="badge b-blue" style="font-size:13px">📋 ${o.id}</span>
+      <span class="badge ${bc[o.status]||'b-blue'}">${statusMap[o.status]||o.status||'—'}</span>
+    </div>
+    <div class="glass-card mb-2">
+      <div class="fs-12 tc-3 mb-1">🛠️ الخدمة</div>
+      <div class="fw-7 fs-15">${o.type}</div>
+    </div>
+    <div class="g2 mb-2">
+      <div class="glass-card">
+        <div class="fs-12 tc-3 mb-1">👤 العميل</div>
+        <div class="fw-7">${o.clientName||'—'}</div>
+        <div class="fs-12 tc-2" dir="ltr">${o.clientPhone||'—'}</div>
+      </div>
+      <div class="glass-card">
+        <div class="fs-12 tc-3 mb-1">📅 التاريخ</div>
+        <div class="fw-7">${_fmtDate(o.date)}</div>
+        <div class="fs-12 tc-2">${o.time||'—'}</div>
+      </div>
+    </div>
+    ${o.details?`<div class="glass-card mb-2"><div class="fs-12 tc-3 mb-1">📝 تفاصيل الطلب</div><div class="fs-13 tc-2" style="line-height:1.7">${o.details}</div></div>`:''}
+    ${o.note?`<div class="glass-card mb-2" style="border-color:rgba(245,158,11,0.25);background:rgba(245,158,11,0.04)"><div class="fs-12 tc-3 mb-1">⚠️ ملاحظة داخلية</div><div class="fs-13 tc-2">${o.note}</div></div>`:''}
+    <div class="glass-card mb-3"><div class="fs-12 tc-3 mb-1">👤 المسؤول</div><div class="fw-7">${o.assignee||'غير محدد'}</div></div>
+    ${canEdit?`
+    <div class="flex gap-1 mb-1">
+      <button class="btn btn-success" style="flex:1" onclick="setOrderStatus('${o.id}','done');closeModal('orderDetailModal')">✅ قبول / مكتمل</button>
+      <button class="btn btn-danger" style="flex:1" onclick="setOrderStatus('${o.id}','cancelled');closeModal('orderDetailModal')">❌ رفض / إلغاء</button>
+    </div>
+    <div class="flex gap-1">
+      <button class="btn btn-amber btn-sm" style="flex:1" onclick="setOrderStatus('${o.id}','inprogress');closeModal('orderDetailModal')">⚙️ قيد التنفيذ</button>
+      <button class="btn btn-ghost btn-sm" style="flex:1" onclick="closeModal('orderDetailModal');editOrder('${o.id}')">✏️ تعديل</button>
+      <a href="https://wa.me/2${o.clientPhone||''}" target="_blank" style="flex:1"><button class="btn btn-ghost btn-sm" style="width:100%">💬 واتساب</button></a>
+    </div>`:`<a href="https://wa.me/2${o.clientPhone||''}" target="_blank"><button class="btn btn-ghost btn-full">💬 واتساب</button></a>`}
+  `;
+  showModal('orderDetailModal');
+}
+
+function setOrderStatus(id, status) {
+  const o = ORDERS.find(x=>x.id===id);
+  if(!o) return;
+  const old = o.status;
+  o.status = status;
+  saveLocal();
+  sheetsAPI('update',{sheet:'orders',id,field:'status',val:status});
+  logAction('update_order',`تغيير حالة الطلب ${id} من "${old}" إلى "${status}"`);
+  renderAll();
+  showToast(`✅ تم تحديث حالة الطلب ${id}`,'success');
+}
+
+/* ============================================================
+   ADD / EDIT ORDER
+============================================================ */
+function showAddOrderModal() {
+  qs('editOrderId').value='';
+  qs('orderModalTitle').textContent='إضافة طلب جديد';
+  qs('om_type').value=''; qs('om_status').value='pending';
+  qs('om_clientName').value=''; qs('om_clientPhone').value='';
+  qs('om_date').value=new Date().toISOString().split('T')[0];
+  qs('om_details').value=''; qs('om_note').value='';
+  populateAssigneeSelect('om_assignee','');
+  showModal('orderModal');
+}
+function editOrder(id) {
+  const o = ORDERS.find(x=>x.id===id);
+  if(!o) return;
+  qs('editOrderId').value=id;
+  qs('orderModalTitle').textContent='تعديل الطلب';
+  qs('om_type').value=o.type; qs('om_status').value=o.status;
+  qs('om_clientName').value=o.clientName||''; qs('om_clientPhone').value=o.clientPhone||'';
+  qs('om_date').value=o.date; qs('om_details').value=o.details||'';
+  qs('om_note').value=o.note||'';
+  populateAssigneeSelect('om_assignee',o.assignee||'');
+  showModal('orderModal');
+}
+function populateAssigneeSelect(elId, selected) {
+  qs(elId).innerHTML = `<option value="">بدون مسؤول</option>`
+    + TEAM.map(s=>`<option value="${s.name}" ${s.name===selected?'selected':''}>${s.name}</option>`).join('');
+}
+function saveOrder() {
+  const id      = qs('editOrderId').value;
+  const type    = qs('om_type').value;
+  const status  = qs('om_status').value;
+  const cName   = qs('om_clientName').value.trim();
+  const cPhone  = qs('om_clientPhone').value.trim();
+  const date    = qs('om_date').value;
+  const details = qs('om_details').value.trim();
+  const note    = qs('om_note').value.trim();
+  const assignee= qs('om_assignee').value;
+  if(!type||!cName||!cPhone){ showAlert('orderModalAlert','error','يرجى ملء الحقول الإلزامية'); return; }
+  if(id) {
+    const o = ORDERS.find(x=>x.id===id);
+    if(o){ Object.assign(o,{type,status,clientName:cName,clientPhone:cPhone,date,details,note,assignee}); }
+    logAction('edit_order',`تعديل الطلب ${id}`);
+    showToast(`✏️ تم تعديل الطلب ${id}`,'success');
+  } else {
+    const newO = {id:'ORD-'+Date.now().toString().slice(-6),type,status,clientName:cName,clientPhone:cPhone,date,details,note,assignee};
+    ORDERS.push(newO);
+    sheetsAPI('append',{sheet:'orders',row:[newO.id,type,date,'',status,cName,cPhone,details,note,assignee]});
+    // Also add to clients if new
+    if(!CLIENTS.find(c=>c.phone===cPhone)) {
+      CLIENTS.push({id:'CLT-'+Date.now().toString().slice(-6),name:cName,phone:cPhone,wa:cPhone,specialty:'',area:'',notes:''});
+    }
+    logAction('add_order',`إضافة طلب جديد ${newO.id} — ${type} — ${cName}`);
+    showToast(`✅ تم إضافة الطلب ${newO.id}`,'success');
+  }
+  saveLocal();
+  closeModal('orderModal');
+  renderAll();
+}
+function deleteOrder(id) {
+  if(!confirm('حذف الطلب نهائياً؟')) return;
+  const i = ORDERS.findIndex(x=>x.id===id);
+  if(i>-1){ ORDERS.splice(i,1); saveLocal(); sheetsAPI('delete',{sheet:'orders',id}); }
+  logAction('delete_order',`حذف الطلب ${id}`);
+  renderAll();
+  showToast(`🗑️ تم حذف الطلب ${id}`,'success');
+}
+
+/* ============================================================
+   DATE / TIME DISPLAY HELPERS (يتعاملان مع كل التنسيقات)
+============================================================ */
+function _fmtDate(v){
+  if(!v) return '—';
+  const s=String(v);
+  if(s.includes('T')){ const d=new Date(s); if(!isNaN(d)) return d.toLocaleDateString('ar-EG',{year:'numeric',month:'2-digit',day:'2-digit'}); return s.split('T')[0]; }
+  return s;
+}
+function _fmtTime(v){
+  if(v===null||v===undefined||v==='') return '—';
+  let h;
+  const s=String(v);
+  if(s.includes('T')){ const d=new Date(s); h=isNaN(d)?NaN:d.getHours(); }
+  else if(s.includes(':')){ h=parseInt(s,10); }
+  else { h=Number(s); }
+  if(isNaN(h)) return s;
+  const p=h<12?'ص':h===12?'م ظهراً':h<18?'م':'م';
+  const h12=h>12?h-12:h===0?12:h;
+  return `${h12}:00 ${p}`;
+}
+
+/* ============================================================
+   BOOKINGS TABLE
+============================================================ */
+function renderBookingsTable() {
+  const search = (qs('bookingSearch')?.value||'').toLowerCase();
+  const canEdit = hasPerm('edit_bookings');
+  let data = [...BOOKINGS].filter(b=>{
+    if(!search) return true;
+    return (b.client||'').toLowerCase().includes(search)||(b.phone||'').includes(search)||(b.id||'').includes(search);
+  }).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  qs('bookingsTbody').innerHTML = data.length ? data.map(b=>`
+    <tr style="cursor:pointer" onclick="showBookingDetail('${b.id}')">
+      <td class="fs-11 tc-3">${b.id}</td>
+      <td><div class="fw-7">${b.client||'—'}</div><div class="fs-11 tc-3">${b.phone||''}</div></td>
+      <td class="fw-7">${_fmtDate(b.date)}</td>
+      <td>${_fmtTime(b.time)}</td>
+      <td>${b.duration} ساعة</td>
+      <td class="fs-12 tc-2">${b.details||'—'}</td>
+      <td onclick="event.stopPropagation()">
+        <div class="td-actions">
+          ${canEdit?`
+          <button class="btn btn-success btn-xs" onclick="event.stopPropagation();acceptBooking('${b.id}')">✓ قبول</button>
+          <button class="btn btn-danger btn-xs" onclick="event.stopPropagation();rejectBooking('${b.id}')">✗ رفض</button>`:''}
+          <a href="https://wa.me/2${b.phone||''}" target="_blank" onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs">💬</button></a>
+        </div>
+      </td>
+    </tr>`).join('')
+  :`<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--t3)">لا توجد حجوزات</td></tr>`;
+}
+
+function showBookingDetail(id){
+  const b=BOOKINGS.find(x=>x.id===id); if(!b) return;
+  const canEdit=hasPerm('edit_bookings');
+  qs('bookingDetailContent').innerHTML=`
+    <div class="flex items-c jc-sb mb-3">
+      <span class="badge b-blue" style="font-size:13px">📸 ${b.id}</span>
+      <span class="badge ${b.status==='accepted'?'b-green':b.status==='rejected'?'b-red':'b-amber'}">${b.status==='accepted'?'✅ مقبول':b.status==='rejected'?'❌ مرفوض':'⏳ قيد الانتظار'}</span>
+    </div>
+    <div class="g2 mb-2">
+      <div class="glass-card"><div class="fs-12 tc-3 mb-1">العميل</div><div class="fw-7">${b.client||'—'}</div><div class="fs-12 tc-2">${b.phone||'—'}</div></div>
+      <div class="glass-card"><div class="fs-12 tc-3 mb-1">التاريخ / الوقت</div><div class="fw-7">${_fmtDate(b.date)}</div><div class="fs-12 tc-2">${_fmtTime(b.time)}</div></div>
+    </div>
+    <div class="g2 mb-2">
+      <div class="glass-card"><div class="fs-12 tc-3 mb-1">المدة</div><div class="fw-7">${b.duration} ساعة</div></div>
+      <div class="glass-card"><div class="fs-12 tc-3 mb-1">رقم الحجز</div><div class="fw-7 fs-12" dir="ltr">${b.id}</div></div>
+    </div>
+    ${b.details?`<div class="glass-card mb-2"><div class="fs-12 tc-3 mb-1">التفاصيل</div><div class="fs-13 tc-2">${b.details}</div></div>`:''}
+    ${canEdit?`<div class="flex gap-1 mt-2">
+      <button class="btn btn-success" style="flex:1" onclick="acceptBooking('${b.id}');closeModal('bookingDetailModal')">✅ قبول الحجز</button>
+      <button class="btn btn-danger" style="flex:1" onclick="rejectBooking('${b.id}');closeModal('bookingDetailModal')">❌ رفض الحجز</button>
+    </div>
+    <div class="flex gap-1 mt-1">
+      <button class="btn btn-danger btn-sm" style="flex:1" onclick="deleteBooking('${b.id}');closeModal('bookingDetailModal')">🗑️ حذف</button>
+      <a href="https://wa.me/2${b.phone||''}" target="_blank" style="flex:1"><button class="btn btn-ghost btn-sm" style="width:100%">💬 واتساب</button></a>
+    </div>`:''}
+  `;
+  showModal('bookingDetailModal');
+}
+
+function acceptBooking(id){
+  const b=BOOKINGS.find(x=>x.id===id); if(!b) return;
+  b.status='accepted';
+  saveLocal();
+  sheetsAPI('update',{sheet:'bookings',id,field:'status',val:'accepted'});
+  logAction('add_booking',`قبول الحجز ${id} — ${b.client}`);
+  renderAll(); showToast(`✅ تم قبول الحجز ${id}`,'success');
+}
+function rejectBooking(id){
+  if(!confirm('تأكيد رفض الحجز؟')) return;
+  const b=BOOKINGS.find(x=>x.id===id); if(!b) return;
+  b.status='rejected';
+  saveLocal();
+  sheetsAPI('update',{sheet:'bookings',id,field:'status',val:'rejected'});
+  logAction('delete_booking',`رفض الحجز ${id} — ${b.client}`);
+  renderAll(); showToast(`❌ تم رفض الحجز ${id}`,'error');
+}
+
+function showAddBookingModal() {
+  qs('editBookingId').value='';
+  qs('bm_client').value=''; qs('bm_phone').value='';
+  qs('bm_date').value=new Date().toISOString().split('T')[0];
+  qs('bm_time').value='10'; qs('bm_dur').value='2';
+  qs('bm_details').value='';
+  showModal('bookingModal');
+}
+function saveBooking() {
+  const client  = qs('bm_client').value.trim();
+  const phone   = qs('bm_phone').value.trim();
+  const date    = qs('bm_date').value;
+  const time    = qs('bm_time').value;
+  const dur     = qs('bm_dur').value;
+  const details = qs('bm_details').value.trim();
+  if(!client||!phone||!date){ showAlert('bookingModalAlert','error','يرجى ملء الحقول الإلزامية'); return; }
+  const bk={id:'BK-'+Date.now().toString().slice(-6),client,phone,date,time,duration:dur,details};
+  BOOKINGS.push(bk);
+  // Auto-add order
+  ORDERS.push({id:'ORD-'+Date.now().toString().slice(-6),type:'جلسة تصوير',status:'pending',clientName:client,clientPhone:phone,date,time:'',details,note:'',assignee:''});
+  if(!CLIENTS.find(c=>c.phone===phone)) CLIENTS.push({id:'CLT-'+Date.now().toString().slice(-6),name:client,phone,wa:phone,specialty:'',area:'',notes:''});
+  saveLocal();
+  sheetsAPI('append',{sheet:'bookings',row:[bk.id,client,phone,date,time,dur,details]});
+  logAction('add_booking',`حجز جديد ${bk.id} — ${client} — ${date}`);
+  closeModal('bookingModal');
+  renderAll();
+  showToast(`✅ تم إضافة الحجز ${bk.id}`,'success');
+}
+function deleteBooking(id) {
+  if(!confirm('إلغاء هذا الحجز؟')) return;
+  const i=BOOKINGS.findIndex(b=>b.id===id);
+  if(i>-1){ BOOKINGS.splice(i,1); saveLocal(); sheetsAPI('delete',{sheet:'bookings',id}); }
+  logAction('delete_booking',`إلغاء الحجز ${id}`);
+  renderAll();
+  showToast('تم إلغاء الحجز','success');
+}
+
+/* ============================================================
+   CLIENTS TABLE
+============================================================ */
+function renderClientsTable() {
+  const search = (qs('clientSearch')?.value||'').toLowerCase();
+  const area   = qs('clientAreaFilter')?.value||'';
+  const canEdit = hasPerm('edit_clients');
+  let data = CLIENTS.filter(c=>{
+    if(area && c.area!==area) return false;
+    if(search && !((c.name||'').toLowerCase().includes(search)||(c.phone||'').includes(search))) return false;
+    return true;
+  });
+  qs('clientsTbody').innerHTML = data.length ? data.map(c=>{
+    const ords = ORDERS.filter(o=>o.clientPhone===c.phone).length;
+    return `<tr style="cursor:pointer" onclick="showClientDetail('${c.id}')">
+      <td class="fs-11 tc-3">${c.id}</td>
+      <td><div class="fw-7">${c.name}</div></td>
+      <td dir="ltr" class="fs-12">${c.phone}</td>
+      <td class="fs-12 tc-2">${c.specialty||'—'}</td>
+      <td><span class="badge b-blue">${c.area||'—'}</span></td>
+      <td><span class="badge b-green">${ords} طلب</span></td>
+      <td class="fs-11">${c.pass?'<span style="color:#4ade80;letter-spacing:1px">••••••</span>':'<span style="color:#f87171;font-size:11px">بدون</span>'}</td>
+      <td onclick="event.stopPropagation()">
+        <div class="td-actions">
+          ${canEdit?`<button class="btn btn-amber btn-xs" onclick="event.stopPropagation();editClient('${c.id}')">✏️</button>
+          <button class="btn btn-danger btn-xs" onclick="event.stopPropagation();deleteClient('${c.id}')">🗑️</button>`:''}
+          <a href="https://wa.me/2${c.phone}" target="_blank" onclick="event.stopPropagation()"><button class="btn btn-ghost btn-xs">💬</button></a>
+        </div>
+      </td>
+    </tr>`;
+  }).join('')
+  :`<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--t3)">لا يوجد عملاء</td></tr>`;
+}
+function showAddClientModal() {
+  qs('editClientId').value='';
+  qs('clientModalTitle').textContent='إضافة عميل جديد 👤';
+  ['cm_name','cm_phone','cm_wa','cm_specialty','cm_area','cm_notes','cm_pass'].forEach(id=>{ if(qs(id)) qs(id).value=''; });
+  showModal('clientModal');
+}
+function editClient(id) {
+  const c=CLIENTS.find(x=>x.id===id);
+  if(!c)return;
+  qs('editClientId').value=id;
+  qs('clientModalTitle').textContent='تعديل بيانات العميل';
+  qs('cm_name').value=c.name; qs('cm_phone').value=c.phone;
+  qs('cm_wa').value=c.wa||''; qs('cm_specialty').value=c.specialty||'';
+  qs('cm_area').value=c.area||''; qs('cm_notes').value=c.notes||'';
+  if(qs('cm_pass')) qs('cm_pass').value='';
+  showModal('clientModal');
+}
+function showClientDetail(id){
+  const c=CLIENTS.find(x=>x.id===id); if(!c) return;
+  const canEdit=hasPerm('edit_clients');
+  const ords=ORDERS.filter(o=>o.clientPhone===c.phone);
+  const statusMap={pending:'قيد الانتظار',inprogress:'قيد التنفيذ',done:'مكتمل',cancelled:'ملغي'};
+  const bc={pending:'b-amber',inprogress:'b-purple',done:'b-green',cancelled:'b-red'};
+  qs('clientDetailContent').innerHTML=`
+    <div style="text-align:center;margin-bottom:1.2rem">
+      <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--indigo));display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;margin:0 auto .7rem">${c.name[0]}</div>
+      <div class="fw-7" style="font-size:16px">${c.name}</div>
+      <div class="fs-12 tc-3">${c.specialty||'—'} · ${c.area||'—'}</div>
+    </div>
+    <div class="g2 mb-2">
+      <div class="glass-card"><div class="fs-12 tc-3 mb-1">📞 الهاتف</div><div class="fw-7 fs-13" dir="ltr">${c.phone}</div></div>
+      <div class="glass-card"><div class="fs-12 tc-3 mb-1">💬 الواتساب</div><div class="fw-7 fs-13" dir="ltr">${c.wa||c.phone}</div></div>
+    </div>
+    ${c.notes?`<div class="glass-card mb-2"><div class="fs-12 tc-3 mb-1">📝 ملاحظات</div><div class="fs-13 tc-2">${c.notes}</div></div>`:''}
+    <div class="fw-7 fs-13 mb-2">📋 سجل الطلبات (${ords.length})</div>
+    <div style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:1rem">
+      ${ords.length?ords.map(o=>`
+        <div style="padding:8px 10px;border-radius:var(--r1);background:var(--glass);border:1px solid var(--glass-b);display:flex;align-items:center;justify-content:space-between">
+          <div><div class="fw-7 fs-12">${o.type}</div><div class="fs-11 tc-3">${_fmtDate(o.date)} · ${o.id}</div></div>
+          <span class="badge ${bc[o.status]||'b-blue'}" style="font-size:10px">${statusMap[o.status]||o.status}</span>
+        </div>`).join('')
+      :'<div class="empty-text fs-13 tc-3">لا توجد طلبات لهذا العميل</div>'}
+    </div>
+    ${canEdit?`<div class="flex gap-1">
+      <button class="btn btn-primary" style="flex:1" onclick="closeModal('clientDetailModal');editClient('${c.id}')">✏️ تعديل البيانات</button>
+      <a href="https://wa.me/2${c.phone}" target="_blank" style="flex:1"><button class="btn btn-ghost" style="width:100%">💬 واتساب</button></a>
+    </div>`:`<a href="https://wa.me/2${c.phone}" target="_blank"><button class="btn btn-ghost btn-full">💬 واتساب</button></a>`}
+  `;
+  showModal('clientDetailModal');
+}
+function saveClient() {
+  const id   = qs('editClientId').value;
+  const name = qs('cm_name').value.trim();
+  const phone= qs('cm_phone').value.trim();
+  if(!name||!phone){ showAlert('clientModalAlert','error','الاسم والهاتف إلزاميان'); return; }
+  const newPass = qs('cm_pass')?.value||'';
+  const obj={name,phone,wa:qs('cm_wa').value||phone,specialty:qs('cm_specialty').value,area:qs('cm_area').value,notes:qs('cm_notes').value};
+  if(id){
+    const c=CLIENTS.find(x=>x.id===id);
+    if(c){
+      Object.assign(c,obj);
+      if(newPass) c.pass=newPass;
+      // sync to USERS array too if exists
+      const u=USERS?.find(u=>u.phone===c.phone);
+      if(u){ Object.assign(u,{name,specialty:obj.specialty,area:obj.area,wa:obj.wa}); if(newPass) u.pass=newPass; }
+    }
+    logAction('edit_client',`تعديل عميل ${name}${newPass?' + تغيير كلمة المرور':''}`);
+    showToast(`✅ تم تعديل بيانات ${name}`+(newPass?' وكلمة مروره':''),'success');
+  } else {
+    const nc={id:'CLT-'+Date.now().toString().slice(-6),...obj};
+    if(newPass) nc.pass=newPass;
+    CLIENTS.push(nc);
+    sheetsAPI('append',{sheet:'clients',row:[nc.id,nc.name,nc.phone,nc.wa,nc.specialty,nc.area,nc.notes,nc.pass||'']});
+    logAction('add_client',`إضافة عميل جديد: ${name}`);
+    showToast('✅ تم إضافة العميل','success');
+  }
+  saveLocal(); closeModal('clientModal'); renderClientsTable();
+}
+function deleteClient(id) {
+  if(!confirm('حذف هذا العميل؟'))return;
+  const i=CLIENTS.findIndex(x=>x.id===id);
+  if(i>-1){ CLIENTS.splice(i,1); saveLocal(); sheetsAPI('delete',{sheet:'clients',id}); }
+  logAction('delete_client',`حذف عميل ${id}`);
+  renderClientsTable();
+  showToast('تم حذف العميل','success');
+}
+
+/* ============================================================
+   REVIEWS
+============================================================ */
+function renderReviews() {
+  qs('reviewsGrid').innerHTML = REVIEWS.length ? REVIEWS.map(r=>`
+    <div class="glass-card">
+      <div style="color:#fbbf24;font-size:14px;letter-spacing:2px;margin-bottom:.5rem">${'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)}</div>
+      <div class="fs-13 tc-2 mb-2" style="line-height:1.7">${r.text}</div>
+      <div class="flex items-c gap-1">
+        <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--light));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0">${r.avatar}</div>
+        <div><div class="fw-7 fs-13">${r.name}</div><div class="fs-11 tc-3">${r.role} · ${r.area}</div></div>
+      </div>
+    </div>`).join('')
+  :'<div class="glass-card text-center"><div style="font-size:36px;margin-bottom:.5rem">⭐</div><div class="tc-3 fs-13">لا توجد تقييمات بعد</div></div>';
+}
+
+/* ============================================================
+   TEAM
+============================================================ */
+function renderTeam() {
+  qs('teamTbody').innerHTML = TEAM.map(s=>{
+    const roleClass = s.role==='admin'?'role-admin':s.role==='manager'?'role-manager':'role-employee';
+    return `<tr>
+      <td>
+        <div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;background:${s.role==='admin'?'linear-gradient(135deg,#F43F5E,#8B5CF6)':s.role==='manager'?'linear-gradient(135deg,#6366F1,#8B5CF6)':'linear-gradient(135deg,#0EA5E9,#38BDF8)'}">${s.name[0]}</div>
+      </td>
+      <td><div class="fw-7">${s.name}</div><div class="fs-11 tc-3">${s.note||''}</div></td>
+      <td dir="ltr" class="fs-12 tc-b">${s.user}</td>
+      <td><span class="badge ${roleClass}">${roleLabel(s.role)}</span></td>
+      <td class="fs-11 tc-3">${s.perms?s.perms.length+' صلاحية':'—'}</td>
+      <td class="fs-11 tc-3">${s.pass?'<span style="letter-spacing:2px">••••••</span>':'<span style="color:#f87171">بدون باسورد</span>'}</td>
+      <td class="fs-11 tc-3">${s.lastLogin||'—'}</td>
+      <td>
+        <div class="td-actions">
+          ${s.id!=='staff_admin'||currentStaff.id==='staff_admin'?`
+            <button class="btn btn-amber btn-xs" onclick="editTeamMember('${s.id}')">✏️</button>
+            ${s.id!==currentStaff.id?`<button class="btn btn-danger btn-xs" onclick="deleteTeamMember('${s.id}')">🗑️</button>`:''}
+          `:''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+function showAddTeamModal() {
+  qs('editTeamId').value='';
+  qs('teamModalTitle').textContent='إضافة عضو فريق 🏢';
+  qs('tm_name').value=''; qs('tm_user').value='';
+  qs('tm_pass').value=''; qs('tm_role').value='employee';
+  qs('tm_note').value='';
+  selectedPerms = [...ROLE_DEFAULT_PERMS.employee];
+  renderPermGrid();
+  showModal('teamModal');
+}
+function editTeamMember(id) {
+  const s=TEAM.find(x=>x.id===id);
+  if(!s)return;
+  qs('editTeamId').value=id;
+  qs('teamModalTitle').textContent='تعديل عضو الفريق';
+  qs('tm_name').value=s.name; qs('tm_user').value=s.user;
+  qs('tm_pass').value=''; qs('tm_role').value=s.role;
+  qs('tm_note').value=s.note||'';
+  selectedPerms = [...(s.perms||[])];
+  renderPermGrid();
+  showModal('teamModal');
+}
+function renderPermGrid() {
+  qs('permGrid').innerHTML = ALL_PERMS.map(p=>`
+    <div class="perm-item ${selectedPerms.includes(p.key)?'on':''}" onclick="togglePerm('${p.key}')">
+      <div class="perm-check">${selectedPerms.includes(p.key)?'✓':''}</div>
+      ${p.label}
+    </div>
+  `).join('');
+}
+function togglePerm(key) {
+  const i=selectedPerms.indexOf(key);
+  if(i>-1) selectedPerms.splice(i,1); else selectedPerms.push(key);
+  renderPermGrid();
+}
+qs('tm_role').addEventListener('change', function(){
+  selectedPerms = [...(ROLE_DEFAULT_PERMS[this.value]||[])];
+  renderPermGrid();
+});
+function saveTeamMember() {
+  const id   = qs('editTeamId').value;
+  const name = qs('tm_name').value.trim();
+  const user = qs('tm_user').value.trim();
+  const pass = qs('tm_pass').value;
+  const role = qs('tm_role').value;
+  const note = qs('tm_note').value.trim();
+  if(!name||!user){ showAlert('teamModalAlert','error','الاسم واسم المستخدم إلزاميان'); return; }
+  if(!id && !pass){ showAlert('teamModalAlert','error','كلمة المرور إلزامية للعضو الجديد'); return; }
+  if(TEAM.find(s=>s.user===user && s.id!==id)){ showAlert('teamModalAlert','error','اسم المستخدم مستخدم من قبل'); return; }
+  if(id) {
+    const s=TEAM.find(x=>x.id===id);
+    if(s){ s.name=name; s.user=user; if(pass) s.pass=pass; s.role=role; s.note=note; s.perms=[...selectedPerms]; }
+    logAction('edit_team',`تعديل عضو الفريق: ${name}`);
+    showToast(`✏️ تم تعديل ${name}`,'success');
+  } else {
+    TEAM.push({id:'staff_'+Date.now(),name,user,pass,role,note,perms:[...selectedPerms],lastLogin:'—'});
+    logAction('add_team',`إضافة عضو جديد: ${name} (${role})`);
+    showToast(`✅ تم إضافة ${name} إلى الفريق`,'success');
+  }
+  saveLocal(); syncTeamToSheets(); closeModal('teamModal'); renderTeam(); renderAll();
+}
+function deleteTeamMember(id) {
+  if(id===currentStaff.id){ showToast('لا يمكنك حذف حسابك الحالي','error'); return; }
+  if(!confirm('حذف هذا العضو نهائياً؟')) return;
+  const i=TEAM.findIndex(x=>x.id===id);
+  if(i>-1){ TEAM.splice(i,1); saveLocal(); }
+  logAction('delete_team',`حذف عضو فريق ${id}`);
+  syncTeamToSheets();
+  renderTeam();
+  showToast('تم حذف العضو','success');
+}
+
+/* ============================================================
+   SETTINGS
+============================================================ */
+function saveConfig() {
+  CONFIG.waNumber    = qs('cfgWa').value.trim();
+  CONFIG.companyName = qs('cfgName').value.trim();
+  saveLocal();
+  showToast('✅ تم حفظ الإعدادات','success');
+  logAction('settings','تحديث الإعدادات العامة');
+}
+function changePassword() {
+  const cur  = qs('curPass').value;
+  const nw   = qs('newPass').value;
+  const conf = qs('confPass').value;
+  if(!cur||!nw||!conf){ showAlert('passAlert','error','يرجى ملء جميع الحقول'); return; }
+  if(currentStaff.pass!==cur){ showAlert('passAlert','error','كلمة المرور الحالية خاطئة'); return; }
+  if(nw!==conf){ showAlert('passAlert','error','كلمتا المرور غير متطابقتين'); return; }
+  if(nw.length<6){ showAlert('passAlert','error','كلمة المرور يجب أن تكون 6 أحرف على الأقل'); return; }
+  currentStaff.pass=nw;
+  saveLocal();
+  showAlert('passAlert','success','✅ تم تغيير كلمة المرور بنجاح');
+  qs('curPass').value=''; qs('newPass').value=''; qs('confPass').value='';
+  logAction('security','تغيير كلمة المرور');
+}
+function saveSheetsCfg() {
+  CONFIG.sheetsUrl = qs('sheetsUrl').value.trim();
+  CONFIG.useSheets = !!CONFIG.sheetsUrl;
+  saveLocal();
+  setSyncBadge(CONFIG.useSheets?'ok':'offline', CONFIG.useSheets?'⬤ متصل بـ Sheets':'⬤ غير متصل');
+  showToast(CONFIG.useSheets?'✅ تم حفظ رابط Sheets':'⚠️ الرابط فارغ، تم إيقاف التكامل', CONFIG.useSheets?'success':'error');
+  logAction('sheets','تحديث رابط Google Sheets');
+}
+function copyScript() {
+  navigator.clipboard.writeText(APPS_SCRIPT).then(()=>showToast('✅ تم نسخ الكود','success'));
+}
+
+/* ============================================================
+   ACTIVITY LOG
+============================================================ */
+function logAction(type, text) {
+  const icons={login:'🔑',logout:'🚪',add_order:'📋',edit_order:'✏️',delete_order:'🗑️',update_order:'🔄',add_booking:'📅',delete_booking:'❌',add_client:'👤',edit_client:'✏️',delete_client:'🗑️',add_team:'🏢',edit_team:'✏️',delete_team:'🗑️',sync:'🔄',settings:'⚙️',security:'🔒',sheets:'🔗',default:'⚡'};
+  LOGS.unshift({type,text,time:new Date().toLocaleString('ar-EG'),user:currentStaff?.name||'—',icon:icons[type]||icons.default});
+  if(LOGS.length>200) LOGS.pop();
+  saveLocal();
+  renderActivityLog();
+}
+function renderActivityLog() {
+  if(!qs('activityLog')) return;
+  qs('activityLog').innerHTML = LOGS.length ? LOGS.map(l=>`
+    <div class="log-item">
+      <div class="log-icon">${l.icon}</div>
+      <div class="f1">
+        <div class="log-text">${l.text}</div>
+        <div class="log-time">👤 ${l.user} · ${l.time}</div>
+      </div>
+    </div>
+  `).join('')
+  :'<div class="empty"><div class="empty-icon">📋</div><div class="empty-text">لا يوجد سجل نشاط بعد</div></div>';
+}
+function clearLogs() {
+  if(!confirm('مسح سجل النشاط بالكامل؟')) return;
+  LOGS.length=0; saveLocal(); renderActivityLog();
+  showToast('تم مسح السجل','success');
+}
+
+/* ============================================================
+   PERMISSIONS HELPER
+============================================================ */
+function hasPerm(key) {
+  if(!currentStaff) return false;
+  if(currentStaff.role==='admin') return true;
+  return (currentStaff.perms||[]).includes(key);
+}
+
+/* ============================================================
+   EXPORT CSV
+============================================================ */
+function exportCSV() {
+  const headers=['رقم الطلب','الخدمة','التاريخ','الوقت','الحالة','اسم العميل','هاتف العميل','التفاصيل','ملاحظة','المسؤول'];
+  const rows=ORDERS.map(o=>[o.id,o.type,o.date,o.time||'',o.status,o.clientName||'',o.clientPhone||'',o.details||'',o.note||'',o.assignee||'']);
+  const csv=[headers,...rows].map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='ocean-orders.csv'; a.click();
+  logAction('export','تصدير الطلبات CSV');
+  showToast('✅ تم تصدير الطلبات','success');
+}
+
+/* ============================================================
+   UI HELPERS
+============================================================ */
+function switchScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  qs(id).classList.add('active');
+}
+function showPanel(id) {
+  if(id==='pricing') { setTimeout(renderPricingPanel, 50); setTimeout(loadPricingFromSheets, 100); }
+  if(id==='team') setTimeout(()=>{ renderTeam(); }, 50);
+  if(id==='clients') setTimeout(()=>{ renderClientsTable(); }, 50);
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const el=qs('panel-'+id);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const ni=qs('nav-'+id);
+  if(ni) ni.classList.add('active');
+  // Re-render specific panels
+  if(id==='analytics') renderAnalytics();
+  if(id==='activity')  renderActivityLog();
+  if(id==='overview')  renderLatestOrders();
+  // Close sidebar on mobile
+  if(window.innerWidth<=768) closeSidebar();
+}
+function toggleSidebar() {
+  qs('sidebar').classList.toggle('open');
+}
+function closeSidebar() {
+  qs('sidebar').classList.remove('open');
+}
+function showModal(id)  { qs(id).classList.add('open'); }
+function closeModal(id) { qs(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) closeModal(m.id); });
+});
+function setSyncBadge(state, text) {
+  const el=qs('syncBadge');
+  if(!el) return;
+  el.className='sync-badge '+(state==='ok'?'':'')+(state==='syncing'?'syncing':state==='error'?'error':state==='offline'?'offline':'');
+  el.textContent=text;
+}
+function showAlert(elId, type, msg) {
+  const el=qs(elId);
+  if(!el) return;
+  el.innerHTML=`<div class="alert alert-${type}">${msg}</div>`;
+  setTimeout(()=>{ if(el) el.innerHTML=''; },5000);
+}
+function showToast(msg, type='info') {
+  const wrap=qs('toastWrap');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.textContent=msg;
+  wrap.appendChild(t);
+  setTimeout(()=>t.remove(),3200);
+}
+function roleLabel(r) {
+  return r==='admin'?'أدمن':r==='manager'?'مدير':'موظف';
+}
+function qs(id){ return document.getElementById(id); }
+
+/* ============================================================
+   INIT
+============================================================ */
+document.addEventListener('DOMContentLoaded',()=>{
+  qs('appsScriptCode').textContent = APPS_SCRIPT;
+  // Press Enter on login
+  qs('loginPass').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+  // Render perm grid on role change (already bound above via getElementById)
+  const roleEl = qs('tm_role');
+  if(roleEl) roleEl.addEventListener('change',function(){
+    selectedPerms=[...(ROLE_DEFAULT_PERMS[this.value]||[])];
+    renderPermGrid();
+  });
+});
+
+
+/* ============================================================
+   TEAM & CLIENTS — SHEETS SYNC
+============================================================ */
+async function syncTeamToSheets() {
+  if(!CONFIG.sheetsUrl || CONFIG.sheetsUrl.includes('YOUR_SCRIPT')) return;
+  try {
+    await fetch(CONFIG.sheetsUrl, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'saveTeam', team: TEAM })
+    });
+  } catch(e) {}
+}
+
+async function loadTeamFromSheets() {
+  if(!CONFIG.sheetsUrl || CONFIG.sheetsUrl.includes('YOUR_SCRIPT')) return;
+  try {
+    const res  = await fetch(CONFIG.sheetsUrl, { method:'POST', body: JSON.stringify({ action:'getTeam' }) });
+    const json = await res.json();
+    if(json.ok && json.team && json.team.length) {
+      // دمج — لا تمسح الـ admin المحلي لو مش موجود في Sheets
+      const merged = [...json.team];
+      const adminLocal = TEAM.find(s=>s.id==='staff_admin');
+      if(adminLocal && !merged.find(s=>s.id==='staff_admin')) merged.unshift(adminLocal);
+      TEAM = merged;
+      saveLocal();
+      renderTeam();
+      showToast('✅ تم جلب بيانات الفريق من Sheets','success');
+    }
+  } catch(e) {}
+}
+
+async function loadClientsPassFromSheets() {
+  // الـ clients بتتجيب في fullSync — هنا نضمن إن الباسوردات متزامنة
+  if(!CONFIG.sheetsUrl || CONFIG.sheetsUrl.includes('YOUR_SCRIPT')) return;
+  try {
+    const res  = await fetch(CONFIG.sheetsUrl, { method:'POST', body: JSON.stringify({ action:'read', sheet:'clients' }) });
+    const json = await res.json();
+    if(json.ok && json.rows && json.rows.length) {
+      json.rows.forEach(r => {
+        const c = CLIENTS.find(x=>x.id===r[0]||x.phone===r[2]);
+        if(c && r[7]) c.pass = r[7];
+      });
+      saveLocal();
+    }
+  } catch(e) {}
+}
+
+/* ============================================================ PRICING MANAGEMENT ============================================================ */
+const DEFAULT_PRICING_DASH = [
+  {name:'المونتاج',icon:'🎬',feat:false,price:'من 150 جنيه',period:'/ قطعة',
+   features:['ريلز قصير','موسيقى تصويرية','ألوان وفلتر','تسليم 24-48 ساعة'],extras:'مونتاج كامل من 500 جنيه'},
+  {name:'السوشيال ميديا',icon:'📱',feat:true,price:'800 جنيه',period:'/ شهر',
+   features:['8 بوستات مصممة','نشر وجدولة','رد على التعليقات','تقرير شهري','دعم مستمر'],extras:'15 بوستة: 1400 جنيه'},
+  {name:'الهوية البصرية',icon:'🏷️',feat:false,price:'من 800 جنيه',period:'/ مشروع',
+   features:['لوجو احترافي','دليل الألوان','قوالب سوشيال','ملفات كاملة'],extras:'هوية شاملة من 1500 جنيه'},
+];
+let DASH_PRICING = [];
+function loadDashPricing() {
+  try {
+    const s = localStorage.getItem('ocean_pricing');
+    if(s) { const p = JSON.parse(s); if(Array.isArray(p) && p.length) { DASH_PRICING = p; return; }}
+  } catch {}
+  DASH_PRICING = JSON.parse(JSON.stringify(DEFAULT_PRICING_DASH));
+}
+async function loadPricingFromSheets() {
+  if(!CONFIG.SHEETS_URL || CONFIG.SHEETS_URL.includes('YOUR_SCRIPT')) return;
+  try {
+    const res = await fetch(CONFIG.SHEETS_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'getPricing' })
+    });
+    const json = await res.json();
+    if(json.ok && json.pricing && json.pricing.length) {
+      DASH_PRICING = json.pricing;
+      try { localStorage.setItem('ocean_pricing', JSON.stringify(DASH_PRICING)); } catch {}
+      renderPricingPanel();
+    }
+  } catch(e) {}
+}
+function saveDashPricing() {
+  const pStr = JSON.stringify(DASH_PRICING);
+  try { localStorage.setItem('ocean_pricing', pStr); } catch {}
+  // أرسل event يدوي عشان الموقع المفتوح في تاب تاني يتحدث فوراً
+  try {
+    window.dispatchEvent(new StorageEvent('storage', {
+      key: 'ocean_pricing', newValue: pStr, storageArea: localStorage
+    }));
+  } catch {}
+  // حفظ في Google Sheets
+  savePricingToSheets();
+}
+async function savePricingToSheets() {
+  if(!CONFIG.SHEETS_URL || CONFIG.SHEETS_URL.includes('YOUR_SCRIPT')) return;
+  try {
+    await fetch(CONFIG.SHEETS_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'savePricing', pricing: DASH_PRICING })
+    });
+  } catch(e) {}
+}
+function renderPricingPanel() {
+  loadDashPricing();
+  const grid = document.getElementById('pricingCardsGrid');
+  if(!grid) return;
+  if(!DASH_PRICING.length) { grid.innerHTML = '<div class="empty"><div style="font-size:2rem">💰</div><div class="tc-2 mt-2">لا توجد باقات بعد</div></div>'; return; }
+  grid.innerHTML = DASH_PRICING.map((p,i) => `
+    <div class="glass-card" style="position:relative;${p.feat?'border-color:var(--teal);border-width:2px':''}">
+      ${p.feat?'<div style="position:absolute;top:-10px;right:14px;background:var(--teal);color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:100px">موصى بها</div>':''}
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:24px">${p.icon||'📦'}</span>
+          <div class="fw-7 fs-14">${p.name}</div>
+        </div>
+        <div style="display:flex;gap:5px">
+          <button class="btn btn-ghost btn-xs" onclick="editPricingItem(${i})">✏️</button>
+          <button class="btn btn-xs" style="background:rgba(239,68,68,0.1);color:#f87171;border:1px solid rgba(239,68,68,0.2)" onclick="deletePricingItem(${i})">🗑️</button>
+        </div>
+      </div>
+      <div style="font-size:20px;font-weight:900;color:var(--teal)">${p.price}</div>
+      <div style="font-size:11px;color:var(--t3);margin-bottom:10px">${p.period||''}</div>
+      <ul style="list-style:none;font-size:12px;display:flex;flex-direction:column;gap:5px">
+        ${(p.features||[]).map(f=>`<li style="color:var(--t2)">✓ ${f}</li>`).join('')}
+      </ul>
+      ${p.extras?`<div style="font-size:11px;color:var(--t3);margin-top:8px;border-top:1px solid var(--glass-b);padding-top:8px">${p.extras}</div>`:''}
+    </div>
+  `).join('');
+}
+function showAddPricingModal(){
+  document.getElementById('pricingModalTitle').textContent = 'إضافة باقة جديدة';
+  document.getElementById('pricingEditIdx').value = '';
+  ['pm_name','pm_icon','pm_price','pm_period','pm_features','pm_extras'].forEach(id=>{ const el=document.getElementById(id); if(el)el.value=''; });
+  document.getElementById('pm_feat').value='0';
+  document.getElementById('pricingModal').style.display='flex';
+}
+function editPricingItem(i) {
+  const p = DASH_PRICING[i];
+  if(!p) return;
+  document.getElementById('pricingModalTitle').textContent = 'تعديل الباقة';
+  document.getElementById('pricingEditIdx').value = i;
+  document.getElementById('pm_name').value = p.name||'';
+  document.getElementById('pm_icon').value = p.icon||'';
+  document.getElementById('pm_price').value = p.price||'';
+  document.getElementById('pm_period').value = p.period||'';
+  document.getElementById('pm_features').value = (p.features||[]).join('\n');
+  document.getElementById('pm_extras').value = p.extras||'';
+  document.getElementById('pm_feat').value = p.feat?'1':'0';
+  document.getElementById('pricingModal').style.display='flex';
+}
+function savePricingItem() {
+  const name = document.getElementById('pm_name').value.trim();
+  const price = document.getElementById('pm_price').value.trim();
+  const featuresRaw = document.getElementById('pm_features').value.trim();
+  if(!name||!price||!featuresRaw){ showPricingAlert('يرجى ملء الحقول المطلوبة *','error'); return; }
+  const item = {
+    name, price,
+    icon: document.getElementById('pm_icon').value.trim()||'📦',
+    period: document.getElementById('pm_period').value.trim(),
+    features: featuresRaw.split('\n').map(s=>s.trim()).filter(Boolean),
+    extras: document.getElementById('pm_extras').value.trim(),
+    feat: document.getElementById('pm_feat').value==='1',
+  };
+  const idx = document.getElementById('pricingEditIdx').value;
+  if(idx!==''){ DASH_PRICING[parseInt(idx)] = item; }
+  else { DASH_PRICING.push(item); }
+  saveDashPricing();
+  closePricingModal();
+  renderPricingPanel();
+  showToast('تم الحفظ وسيتزامن مع Sheets ✓');
+}
+function deletePricingItem(i) {
+  if(!confirm('هل أنت متأكد من حذف هذه الباقة؟')) return;
+  DASH_PRICING.splice(i,1);
+  saveDashPricing();
+  renderPricingPanel();
+}
+function closePricingModal(){ document.getElementById('pricingModal').style.display='none'; }
+function showPricingAlert(msg,type){ const el=document.getElementById('pricingModalAlert'); if(!el)return; el.innerHTML=`<div class="alert alert-${type==='error'?'error':'success'}" style="margin-bottom:8px">${msg}</div>`; setTimeout(()=>el.innerHTML='',3000); }
+</script>
+
+<!-- Booking Detail Modal -->
+<div class="modal-overlay" id="bookingDetailModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bookingDetailModal')">✕</button>
+    <div class="modal-title">📸 تفاصيل الحجز</div>
+    <div id="bookingDetailContent"></div>
+  </div>
+</div>
+
+<!-- Client Detail Modal -->
+<div class="modal-overlay" id="clientDetailModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('clientDetailModal')">✕</button>
+    <div class="modal-title">👤 تفاصيل العميل</div>
+    <div id="clientDetailContent"></div>
+  </div>
+</div>
+
+
+<!-- Pricing Add/Edit Modal -->
+<div class="modal-overlay" id="pricingModal" onclick="if(event.target===this)closePricingModal()">
+  <div class="modal" style="max-width:480px">
+    <button onclick="closePricingModal()" style="position:absolute;top:1rem;left:1rem;background:none;border:none;color:var(--t3);font-size:18px;cursor:pointer">✕</button>
+    <div class="fw-9 fs-16 mb-3" id="pricingModalTitle">إضافة باقة جديدة</div>
+    <div id="pricingModalAlert"></div>
+    <input type="hidden" id="pricingEditIdx" value="">
+    <div class="form-group">
+      <label class="form-label">اسم الباقة *</label>
+      <input type="text" class="form-control" id="pm_name" placeholder="مثال: المونتاج">
+    </div>
+    <div class="form-group" style="display:flex;gap:10px">
+      <div style="flex:1">
+        <label class="form-label">الأيقونة (إيموجي)</label>
+        <input type="text" class="form-control" id="pm_icon" placeholder="🎬" style="font-size:18px">
+      </div>
+      <div style="flex:1">
+        <label class="form-label">مميزة (موصى بها)?</label>
+        <select class="form-control" id="pm_feat">
+          <option value="0">لا</option>
+          <option value="1">نعم — تظهر محاطة بإطار</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="display:flex;gap:10px">
+      <div style="flex:1">
+        <label class="form-label">السعر *</label>
+        <input type="text" class="form-control" id="pm_price" placeholder="800 جنيه">
+      </div>
+      <div style="flex:1">
+        <label class="form-label">الفترة</label>
+        <input type="text" class="form-control" id="pm_period" placeholder="/ شهر">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">المميزات (كل ميزة في سطر جديد) *</label>
+      <textarea class="form-control" id="pm_features" rows="4" placeholder="8 بوستات مصممة&#10;نشر وجدولة&#10;رد على التعليقات"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ملاحظة إضافية (اختياري)</label>
+      <input type="text" class="form-control" id="pm_extras" placeholder="مثال: 15 بوستة: 1400 جنيه">
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="savePricingItem()">💾 حفظ الباقة</button>
+  </div>
+</div>
+
+</body>
+</html>
